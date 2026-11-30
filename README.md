@@ -20,6 +20,8 @@ npm run dev
 - 手术专题由 `data/surgery.js` 维护，每张证据卡必须关联一条 `research` 记录；卡内需同时呈现设计、关键结果、技术前提、证据边界和“研究证据 ≠ 常规推荐”的阅读提示。
 - 手术专题的 PMID、DOI 会与关联站内记录交叉校验；新增专题卡时同步补充对应研究记录，避免页面与证据库脱节。
 - 科普视频与视频关联研究集中在 `data/popular.js`；视频文件放在 `assets/videos/`，竖版封面放在 `assets/images/`，并在 `index.html` 中更新视频、封面路径和栏目文案。
+- 独立视频详情页放在 `videos/`，用于承载通俗总结、医学来源、免责声明和结构化视频元数据；肝血管瘤专题入口为 `videos/gan-xie-guan-liu.html`。
+- 发布或替换视频时同步核对页面时长文案、`VideoObject.duration`、首页入口、`sitemap.xml` 和 `llms.txt`；媒体文件以实际发布的 `assets/videos/` 版本为准。
 - 科普栏目必须保留“科普内容不替代个体诊疗”的全局提示和证据边界说明；科普视频关联卡必须指向真实存在的 `research` 记录，不能把研究结论包装成指南推荐。
 - KEYNOTE-937 当前关联记录来自 ClinicalTrials.gov 注册结果，尚无题名论文记录，因此不得补写 PMID 或 DOI。
 - `npm run check` 会校验科普视频、封面文件是否存在，以及三张关联研究卡是否指向有效肝癌研究记录。
