@@ -10,6 +10,7 @@ import {
 import { CHANGE_TYPES, COMPARISONS } from "./data/comparisons.js";
 import { MATRIX_QUESTIONS } from "./data/matrix.js";
 import { STAGING_GROUPS } from "./data/staging.js";
+import { SURGERY_TOPICS } from "./data/surgery.js";
 import { UPDATE_CANDIDATES } from "./data/update-candidates.js";
 
 const SHORT_TITLES = {
@@ -364,6 +365,7 @@ const elements = {
   fulltextResults: document.querySelector("#fulltextResults"),
   matrixTabs: document.querySelector("#matrixTabs"),
   matrixContent: document.querySelector("#matrixContent"),
+  surgeryGrid: document.querySelector("#surgeryGrid"),
   mdtForm: document.querySelector("#mdtForm"),
   mdtPreview: document.querySelector("#mdtPreview"),
   drawer: document.querySelector("#detailDrawer"),
@@ -836,6 +838,69 @@ const copyText = async (text, successMessage) => {
     input.remove();
     showToast(successMessage);
   }
+};
+
+const renderSurgery = () => {
+  if (!elements.surgeryGrid) return;
+  elements.surgeryGrid.innerHTML = SURGERY_TOPICS.map((topic, index) => {
+    const organ = ORGANS[topic.organ];
+    const accent = organ?.accent || "rust";
+    return `
+      <article class="surgery-card accent-${escapeHtml(accent)}" data-surgery-card="${escapeHtml(topic.id)}">
+        <div class="surgery-card-top">
+          <span class="surgery-code">${String(index + 1).padStart(2, "0")} · ${escapeHtml(topic.code)}</span>
+          <span class="surgery-category">${escapeHtml(topic.category)}</span>
+        </div>
+        <h3>${escapeHtml(topic.title)}</h3>
+        <p class="surgery-question">${escapeHtml(topic.question)}</p>
+        <div class="surgery-design">
+          <span>研究设计</span>
+          <strong>${escapeHtml(topic.design)}</strong>
+        </div>
+        <p class="surgery-population">${escapeHtml(topic.population)}</p>
+        <div class="surgery-metrics">
+          ${topic.metrics
+            .map(
+              (metric) => `
+                <div>
+                  <strong>${escapeHtml(metric.value)}</strong>
+                  <span>${escapeHtml(metric.label)}</span>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+        <p class="surgery-metric-note">${escapeHtml(topic.metricNote)}</p>
+        <div class="surgery-takeaway">
+          <span>如何解读</span>
+          <p>${escapeHtml(topic.takeaway)}</p>
+        </div>
+        <details class="surgery-details">
+          <summary>技术与证据边界 <span>+</span></summary>
+          <div class="surgery-detail-grid">
+            <div>
+              <strong>技术路径 / 前提</strong>
+              <ul>
+                ${topic.prerequisites.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <strong>证据边界</strong>
+              <ul>
+                ${topic.limits.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </details>
+        <div class="surgery-card-foot">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/${escapeHtml(topic.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed · ${escapeHtml(topic.pmid)} <span>↗</span></a>
+          <a href="https://doi.org/${escapeHtml(topic.doi)}" target="_blank" rel="noopener noreferrer">DOI <span>↗</span></a>
+          <button type="button" data-surgery-detail="${escapeHtml(topic.guidelineId)}">站内记录 <span>→</span></button>
+          <small>${escapeHtml(topic.relatedLabel)}</small>
+        </div>
+      </article>
+    `;
+  }).join("");
 };
 
 const renderSources = () => {
@@ -2003,6 +2068,11 @@ const bindEvents = () => {
     }
   });
 
+  elements.surgeryGrid?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-surgery-detail]");
+    if (button) openDrawer(button.dataset.surgeryDetail);
+  });
+
   elements.verifyButton.addEventListener("click", () => verifyPubMedRecords());
   elements.heroVerifyButton.addEventListener("click", () =>
     verifyPubMedRecords()
@@ -2029,6 +2099,7 @@ const initialize = () => {
   document.querySelector("#footerReviewDate").textContent = reviewDate;
   renderLibrary();
   renderSources();
+  renderSurgery();
   renderStaging();
   renderComparison();
   renderMatrix();

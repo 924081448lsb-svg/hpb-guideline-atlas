@@ -1121,7 +1121,101 @@ export const GUIDELINES = [
       "Abdolalizadeh B, Fristrup C, Larsen LP, Fallentin E, Ewertsen C. Danish Pancreatic Cancer Group consensus guidelines on the management of pancreatic IPMN. Acta Radiol. 2026;67(10):859-867.",
     pubmedTitle:
       "Danish Pancreatic Cancer Group consensus guidelines on the management of pancreatic IPMN."
+  },
+  {
+    id: "hcc-icg-hyperselective-lap-alr-2026",
+    title: "超选择性门静脉造影辅助 ICG 阳性染色腹腔镜解剖性肝切除",
+    shortTitle: "ICG 超选择性染色辅助腹腔镜 ALR",
+    organ: "liver",
+    region: "international",
+    type: "research",
+    source: "Surgical Endoscopy / 远东纪念医院",
+    sourceShort: "Surg Endosc",
+    displayVersion: "2026 在线发表",
+    updatedAt: "2026-11-24",
+    updatedLabel: "2026.11 在线发表",
+    featured: false,
+    status: "技术可行性研究",
+    access: "abstract",
+    summary:
+      "单中心回顾性研究比较 DSA 超选择性门静脉置管 ICG 阳性染色与非 ICG 解剖性肝切除：单次穿刺成功 27/27，满意染色 25/27，R0 切除 100%，但含造影的合计手术时间明显更长。",
+    why:
+      "适合评估 ICG 导航在腹腔镜解剖性肝切除中的技术路径和资源前提，不宜据此把该技术视为常规标准。研究依赖杂交手术室、介入放射、辐射与造影剂，且为小样本单中心回顾性设计。",
+    scope: ["ICG 阳性染色", "解剖性肝切除", "门静脉造影", "锥形束 CT", "倾向评分匹配"],
+    officialUrl: "https://pubmed.ncbi.nlm.nih.gov/43076972/",
+    officialLabel: "查看 PubMed 摘要与原文入口",
+    accessNote:
+      "研究证据不等于指南推荐；技术实施需结合设备、团队、患者选择和当地规范。",
+    doi: "10.1007/s00464-026-13537-3",
+    pmid: "43076972",
+    citation:
+      "Siow TF, Hsieh CH, Huang CC, et al. Indocyanine green positive staining using a hyperselective portal vein angiographic approach in laparoscopic anatomical liver resection for hepatocellular carcinoma. Surg Endosc. Published online November 24, 2026. doi:10.1007/s00464-026-13537-3",
+    pubmedTitle:
+      "Indocyanine green positive staining using a hyperselective portal vein angiographic approach in laparoscopic anatomical liver resection for hepatocellular carcinoma."
+  },
+  {
+    id: "biliary-icg-intraop-vs-preop-rct-2025",
+    title: "术中低剂量与术前 ICG 用于腹腔镜胆囊切除近红外胆道造影的随机对照试验",
+    shortTitle: "ICG 给药时机胆道造影 RCT",
+    organ: "biliary",
+    region: "china",
+    type: "research",
+    source: "Journal of the American College of Surgeons / 南方医科大学珠江医院",
+    sourceShort: "J Am Coll Surg",
+    displayVersion: "2025 正式发表",
+    updatedAt: "2025-03-01",
+    updatedLabel: "2025.03 发表",
+    featured: false,
+    status: "随机对照试验",
+    access: "abstract",
+    summary:
+      "168 例腹腔镜胆囊切除患者的开放标签非劣效 RCT：术中 0.05 mg ICG 的 CBD–肝背景信号比不劣于术前 0.25 mg/kg；术中组肝背景荧光更低，达到关键安全视野更快。",
+    why:
+      "适合比较两种 ICG 给药流程在胆道可视化、背景噪声和工作流上的差异。研究以可视化为替代终点，不能证明胆管损伤发生率下降，仍需结合本中心设备和标准操作流程。",
+    scope: ["ICG 给药时机", "近红外胆道造影", "关键安全视野", "信号背景比", "非劣效 RCT"],
+    officialUrl: "https://pubmed.ncbi.nlm.nih.gov/39412164/",
+    officialLabel: "查看 PubMed 摘要与原文入口",
+    accessNote:
+      "研究比较的是可视化与流程结局，不等同于胆管损伤预防效果的指南推荐。",
+    doi: "10.1097/XCS.0000000000001226",
+    pmid: "39412164",
+    citation:
+      "Lin W, Tao H, Zeng X, et al. Efficacy of Intraoperative vs Preoperative Indocyanine Green Administration for Near-Infrared Cholangiography During Laparoscopic Cholecystectomy: An Open-Label, Noninferiority, Randomized Controlled Trial. J Am Coll Surg. 2025;240(3):245-253.",
+    pubmedTitle:
+      "Efficacy of Intraoperative vs Preoperative Indocyanine Green Administration for Near-Infrared Cholangiography During Laparoscopic Cholecystectomy: An Open-Label, Noninferiority, Randomized Controlled Trial."
+  },
+  {
+    id: "hcc-cares-009-perioperative-2025",
+    title: "CARES-009：可切除中高危复发 HCC 围手术期卡瑞利珠单抗联合利沃塞尼随机试验",
+    shortTitle: "CARES-009 HCC 围手术期治疗",
+    organ: "liver",
+    region: "china",
+    type: "research",
+    source: "The Lancet / 中国 16 家中心",
+    sourceShort: "Lancet",
+    displayVersion: "2025 正式发表",
+    updatedAt: "2025-11-01",
+    updatedLabel: "2025.11 发表",
+    featured: true,
+    status: "随机 2/3 期试验",
+    access: "abstract",
+    summary:
+      "294 例 CNLC Ib–IIIa、无 Vp4 门静脉癌栓的可切除 HCC：2 周期新辅助卡瑞利珠单抗联合利沃塞尼、手术及辅助同方案使中位 EFS 延长至 42.1 个月，对照组为 19.4 个月（HR 0.59）。",
+    why:
+      "适合在可切除高危 HCC 的 MDT 中评估围手术期免疫联合抗血管生成治疗。EFS 获益明确，但 ≥3 级治疗相关不良事件达 38%，新辅助期发生 2 例治疗相关死亡，且 OS 尚未成熟。",
+    scope: ["围手术期治疗", "免疫治疗", "抗血管生成", "无事件生存", "可切除 HCC"],
+    officialUrl: "https://pubmed.ncbi.nlm.nih.gov/41125112/",
+    officialLabel: "查看 PubMed 摘要与原文入口",
+    accessNote:
+      "研究证据不等于常规推荐；适用人群、手术窗口、毒性管理和 OS 成熟度均需在 MDT 中核对。",
+    doi: "10.1016/S0140-6736(25)01720-9",
+    pmid: "41125112",
+    citation:
+      "Wang Z, Fan J, et al. Perioperative camrelizumab plus rivoceranib versus surgery alone in patients with resectable hepatocellular carcinoma at intermediate or high risk of recurrence (CARES-009): a randomised phase 2/3 trial. Lancet. 2025;406(10515):2089-2099.",
+    pubmedTitle:
+      "Perioperative camrelizumab plus rivoceranib versus surgery alone in patients with resectable hepatocellular carcinoma at intermediate or high risk of recurrence (CARES-009): a randomised phase 2/3 trial."
   }
+
 ];
 
 export const SOURCE_DIRECTORY = [

@@ -42,6 +42,7 @@
         <a class="active" href="#library">指南库</a>
         <a href="#fulltext">全文检索</a>
         <a href="#clinical">临床快查</a>
+        <a href="#surgery">手术专题</a>
         <a href="#mdt">MDT</a>
         <a href="#compare">版本对照</a>
         <a href="#radar">更新雷达</a>
@@ -120,7 +121,7 @@
           </form>
           <div class="hero-meta">
             <div>
-              <strong id="totalGuidelineCount">37</strong>
+              <strong id="totalGuidelineCount">40</strong>
               <span>指南、共识与研究</span>
             </div>
             <div>
@@ -341,7 +342,7 @@
             <p>按疾病域、地区与证据类型筛选；指南推荐与原始研究分开展示。</p>
           </div>
           <div class="library-summary">
-            <span id="resultCount">37</span>
+            <span id="resultCount">40</span>
             <small>条证据记录</small>
           </div>
         </div>
@@ -357,7 +358,7 @@
             <p>集中收录国家规范、中华医学会、CSCO 及国内多中心共识，优先呈现中国临床场景。</p>
           </div>
           <div class="china-banner-count">
-            <strong id="chinaGuidelineCount">14</strong>
+            <strong id="chinaGuidelineCount">16</strong>
             <span>份中国指南、共识与研究</span>
           </div>
           <button class="china-filter-button" type="button" id="chinaShortcut" aria-pressed="false">
@@ -372,17 +373,17 @@
           <div class="organ-tabs" role="tablist" aria-label="按疾病域筛选">
             <button class="organ-tab active" type="button" data-organ="all" role="tab">
               全部
-              <span id="allGuidelineCount">37</span>
+              <span id="allGuidelineCount">40</span>
             </button>
             <button class="organ-tab" type="button" data-organ="liver" role="tab">
               <i class="organ-color rust"></i>
               肝癌
-              <span id="liverGuidelineCount">11</span>
+              <span id="liverGuidelineCount">13</span>
             </button>
             <button class="organ-tab" type="button" data-organ="biliary" role="tab">
               <i class="organ-color gold"></i>
               胆道疾病
-              <span id="biliaryGuidelineCount">15</span>
+              <span id="biliaryGuidelineCount">16</span>
             </button>
             <button class="organ-tab" type="button" data-organ="pancreas" role="tab">
               <i class="organ-color teal"></i>
@@ -548,10 +549,30 @@
         </div>
       </section>
 
+
+      <section class="surgery-section section-shell" id="surgery">
+        <div class="section-heading surgery-heading">
+          <div>
+            <div class="section-index">04 / SURGICAL EVIDENCE</div>
+            <h2>手术专题</h2>
+            <p>从技术可行性、术中导航到围手术期治疗，逐项查看原始研究的设计、关键结果和适用边界。</p>
+          </div>
+          <div class="surgery-evidence-note">
+            <span>EVIDENCE, NOT MANDATE</span>
+            研究证据 ≠ 常规推荐
+          </div>
+        </div>
+        <div class="surgery-grid" id="surgeryGrid" aria-live="polite"></div>
+        <div class="surgery-method-note">
+          <strong>阅读原则</strong>
+          <p>先核对人群、干预、对照与终点，再结合设备、团队、患者偏好和指南推荐决定是否采用。单中心或替代终点研究尤其不能直接外推。</p>
+        </div>
+      </section>
+
       <section class="mdt-section section-shell" id="mdt">
         <div class="section-heading">
           <div>
-            <div class="section-index">04 / MDT WORKSHEET</div>
+            <div class="section-index">05 / MDT WORKSHEET</div>
             <h2>MDT 一页纸</h2>
             <p>整理关键信息与待讨论问题，生成可打印、可复制的结构化摘要。数据只在当前浏览器内处理。</p>
           </div>
@@ -629,7 +650,7 @@
         <div class="section-shell">
           <div class="section-heading compare-heading">
             <div>
-              <div class="section-index">05 / VERSION DIFF</div>
+              <div class="section-index">06 / VERSION DIFF</div>
               <h2>版本对照</h2>
               <p>选择指南版本，直接查看新增、强化、修订与不再推荐的内容。每项变化都回到原文位置。</p>
             </div>
@@ -665,7 +686,7 @@
       <section class="matrix-section section-shell" id="matrix">
         <div class="section-heading">
           <div>
-            <div class="section-index">06 / CROSS-GUIDELINE MATRIX</div>
+            <div class="section-index">07 / CROSS-GUIDELINE MATRIX</div>
             <h2>指南间差异矩阵</h2>
             <p>围绕同一临床问题，横向查看中国、ASCO、ESMO 与 NCCN 的共识、差异和证据边界。</p>
           </div>
@@ -683,7 +704,7 @@
       <section class="radar-section section-shell" id="radar">
         <div class="section-heading">
           <div>
-            <div class="section-index">07 / UPDATE RADAR</div>
+            <div class="section-index">08 / UPDATE RADAR</div>
             <h2>PubMed 更新雷达</h2>
             <p>联网检索近期指南类文献，提供线索；是否适用于具体患者仍需阅读原文。</p>
           </div>
@@ -763,7 +784,7 @@
         <div class="section-shell">
           <div class="section-heading">
             <div>
-              <div class="section-index">08 / PRIMARY SOURCES</div>
+              <div class="section-index">09 / PRIMARY SOURCES</div>
               <h2>直达原始来源</h2>
               <p>建议收藏这些官方入口，版本与登录要求以来源网站为准。</p>
             </div>
@@ -832,6 +853,7 @@
           <a href="#library">指南库</a>
           <a href="#fulltext">全文检索</a>
           <a href="#clinical">临床快查</a>
+          <a href="#surgery">手术专题</a>
           <a href="#mdt">MDT 一页纸</a>
           <a href="#compare">版本对照</a>
           <a href="#radar">更新雷达</a>
@@ -840,7 +862,7 @@
       </div>
       <div class="footer-bottom section-shell">
         <p>
-          仅供医疗专业人员查阅指南入口。内容不构成诊疗建议，不能替代原始指南、机构流程与临床判断。
+          仅供医疗专业人员查阅指南入口。内容不构成诊疗建议，不能替代原始指南、机构流程与临床判断；专题中的研究结果不构成常规推荐。
         </p>
         <span>目录核验于 <b id="footerReviewDate">2026.11.30</b></span>
       </div>

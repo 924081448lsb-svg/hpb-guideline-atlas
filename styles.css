@@ -3907,6 +3907,328 @@ footer .brand-copy small {
   }
 }
 
+
+
+.surgery-section {
+  position: relative;
+  padding-top: 108px;
+  padding-bottom: 112px;
+}
+
+.surgery-section::before {
+  content: "";
+  position: absolute;
+  top: 45px;
+  right: 2%;
+  width: 330px;
+  height: 330px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.surgery-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.surgery-evidence-note {
+  max-width: 220px;
+  padding: 13px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.surgery-evidence-note span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--rust);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.surgery-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+}
+
+.surgery-card {
+  --surgery-accent: var(--rust);
+  position: relative;
+  padding: 30px 32px 26px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surgery-accent) 8%, transparent), transparent 42%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.surgery-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--surgery-accent);
+}
+
+.surgery-card.accent-gold {
+  --surgery-accent: var(--gold);
+}
+
+.surgery-card.accent-teal {
+  --surgery-accent: var(--teal);
+}
+
+.surgery-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.surgery-code {
+  color: var(--surgery-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.surgery-category {
+  color: var(--ink-faint);
+  font-size: 10px;
+}
+
+.surgery-card h3 {
+  max-width: 920px;
+  margin: 14px 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 35px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.surgery-question {
+  max-width: 900px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.surgery-design {
+  margin-top: 22px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--surgery-accent) 22%, var(--line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surgery-accent) 5%, transparent);
+}
+
+.surgery-design span {
+  flex: 0 0 auto;
+  color: var(--surgery-accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.surgery-design strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.surgery-population {
+  margin: 13px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.surgery-metrics {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.surgery-metrics > div {
+  min-height: 84px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+}
+
+.surgery-metrics > div:last-child {
+  border-right: 0;
+}
+
+.surgery-metrics strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.surgery-metrics span {
+  margin-top: 4px;
+  color: var(--ink-faint);
+  font-size: 9px;
+}
+
+.surgery-metric-note {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.surgery-takeaway {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--paper-deep);
+}
+
+.surgery-takeaway span {
+  color: var(--surgery-accent);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.surgery-takeaway p {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.surgery-details {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.surgery-details summary {
+  padding: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: 11px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.surgery-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.surgery-details summary span {
+  color: var(--surgery-accent);
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.surgery-details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.surgery-detail-grid {
+  padding: 9px 0 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.surgery-detail-grid strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.surgery-detail-grid ul {
+  margin: 7px 0 0;
+  padding-left: 17px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.surgery-detail-grid li + li {
+  margin-top: 4px;
+}
+
+.surgery-card-foot {
+  margin-top: 8px;
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.surgery-card-foot a,
+.surgery-card-foot button {
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.surgery-card-foot a:hover,
+.surgery-card-foot button:hover {
+  color: var(--surgery-accent);
+}
+
+.surgery-card-foot small {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-size: 9px;
+}
+
+.surgery-method-note {
+  margin-top: 20px;
+  padding: 17px 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.surgery-method-note strong {
+  color: var(--rust);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.surgery-method-note p {
+  margin: 0;
+}
+
 @media (max-width: 1120px) {
   .hero {
     grid-template-columns: 1fr 0.82fr;
@@ -4127,6 +4449,32 @@ footer .brand-copy small {
   .filter-row #regionFilter,
   .filter-row #typeFilter {
     display: block;
+  }
+
+  .surgery-section {
+    padding-top: 82px;
+    padding-bottom: 88px;
+  }
+
+  .surgery-card {
+    padding: 25px 22px 22px;
+  }
+
+  .surgery-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .surgery-metrics > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .surgery-metrics > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .surgery-card-foot small {
+    width: 100%;
+    margin-left: 0;
   }
 
   .clinical-section {
@@ -4484,6 +4832,61 @@ footer .brand-copy small {
 
   .guideline-card {
     min-height: 335px;
+  }
+
+  .surgery-section {
+    padding-top: 72px;
+    padding-bottom: 78px;
+  }
+
+  .surgery-heading {
+    gap: 8px;
+  }
+
+  .surgery-evidence-note {
+    max-width: none;
+    width: 100%;
+  }
+
+  .surgery-card {
+    padding: 23px 18px 20px;
+    border-radius: 16px;
+  }
+
+  .surgery-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .surgery-card h3 {
+    font-size: 26px;
+  }
+
+  .surgery-design {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .surgery-metrics > div {
+    min-height: 75px;
+    padding: 12px 10px;
+  }
+
+  .surgery-metrics strong {
+    font-size: 24px;
+  }
+
+  .surgery-detail-grid,
+  .surgery-method-note {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .surgery-card-foot a,
+  .surgery-card-foot button {
+    min-height: 30px;
   }
 
   .clinical-section {

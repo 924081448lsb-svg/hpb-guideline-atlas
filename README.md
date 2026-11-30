@@ -17,6 +17,8 @@ npm run dev
 - 指南、共识、研究证据、版本、适用主题和引用信息集中在 `data/guidelines.js`；研究记录使用 `research` 类型，不冒充指南推荐。
 - 版本更新差异集中在 `data/comparisons.js`，按“新增、强化、修订、删除/降级”分类维护。
 - 首页分期速查数据集中在 `data/staging.js`，肝癌使用 CNLC，胆道与胰腺癌同时提示 TNM 和可切除性边界。
+- 手术专题由 `data/surgery.js` 维护，每张证据卡必须关联一条 `research` 记录；卡内需同时呈现设计、关键结果、技术前提、证据边界和“研究证据 ≠ 常规推荐”的阅读提示。
+- 手术专题的 PMID、DOI 会与关联站内记录交叉校验；新增专题卡时同步补充对应研究记录，避免页面与证据库脱节。
 - 全文检索索引来自 `assets/pdfs/`，运行 `npm run index:fulltext` 可在 PDF 更新后重建页码级索引。
 - 指南间横向差异集中在 `data/matrix.js`；MDT 一页纸在浏览器本地生成，不保存患者信息。
 - 每条记录可用 `access` 标记为 `open`、`abstract` 或 `account`；未标记时默认视为需要账号。

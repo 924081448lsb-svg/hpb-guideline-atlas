@@ -2,6 +2,7 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GUIDELINES, ORGANS, REGIONS, TYPES } from "../data/guidelines.js";
+import { SURGERY_TOPICS } from "../data/surgery.js";
 import { UPDATE_CANDIDATES } from "../data/update-candidates.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,6 +32,7 @@ assertUnique(GUIDELINES, (item) => item.id, "指南 ID");
 assertUnique(GUIDELINES, (item) => item.pmid, "指南 PMID");
 assertUnique(GUIDELINES, (item) => item.doi, "指南 DOI");
 assertUnique(UPDATE_CANDIDATES, (item) => item.id, "候选 ID");
+assertUnique(SURGERY_TOPICS, (item) => item.id, "手术专题 ID");
 assertUnique(UPDATE_CANDIDATES, (item) => item.pmid, "候选 PMID");
 
 const guidelineIds = new Set(GUIDELINES.map((item) => item.id));
@@ -54,6 +56,55 @@ GUIDELINES.forEach((guideline, index) => {
   }
   if (guideline.localPdf && !guideline.localPdf.startsWith("./assets/pdfs/")) {
     fail(`${label} localPdf 不在 assets/pdfs/ 下：${guideline.localPdf}`);
+  }
+});
+
+SURGERY_TOPICS.forEach((topic, index) => {
+  const label = `手术专题第 ${index + 1} 条（${topic.id || "无 ID"}）`;
+  [
+    "id",
+    "code",
+    "organ",
+    "category",
+    "title",
+    "question",
+    "design",
+    "population",
+    "technique",
+    "metricNote",
+    "takeaway",
+    "guidelineId",
+    "relatedLabel",
+    "pmid",
+    "doi"
+  ].forEach((field) => {
+    if (!isNonEmptyString(topic[field])) fail(`${label} 缺少 ${field}`);
+  });
+  if (topic.organ && !ORGANS[topic.organ]) fail(`${label} organ 非法：${topic.organ}`);
+  if (topic.guidelineId && !guidelineIds.has(topic.guidelineId)) {
+    fail(`${label} 引用了不存在的站内记录：${topic.guidelineId}`);
+  }
+  if (!Array.isArray(topic.metrics) || topic.metrics.length === 0) {
+    fail(`${label} 缺少 metrics`);
+  } else {
+    topic.metrics.forEach((metric, metricIndex) => {
+      if (!isNonEmptyString(metric.value) || !isNonEmptyString(metric.label)) {
+        fail(`${label} 第 ${metricIndex + 1} 个 metric 缺少 value 或 label`);
+      }
+    });
+  }
+  if (!Array.isArray(topic.prerequisites) || topic.prerequisites.length === 0) {
+    fail(`${label} 缺少 prerequisites`);
+  }
+  if (!Array.isArray(topic.limits) || topic.limits.length === 0) {
+    fail(`${label} 缺少 limits`);
+  }
+  const linked = GUIDELINES.find((guideline) => guideline.id === topic.guidelineId);
+  if (linked && linked.pmid !== topic.pmid) {
+    fail(`${label} PMID 与站内记录不一致：${topic.pmid} vs ${linked.pmid}`);
+  }
+  if (linked && linked.doi !== topic.doi) {
+    fail(`${label} DOI 与站内记录不一致：${topic.doi} vs ${linked.doi}`);
   }
 });
 
@@ -114,6 +165,6 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(
-    `数据校验通过：${GUIDELINES.length} 条指南，${UPDATE_CANDIDATES.length} 条更新候选，${localPdfPaths.length} 份本地 PDF。`
+    `数据校验通过：${GUIDELINES.length} 条指南/研究，${SURGERY_TOPICS.length} 个手术专题，${UPDATE_CANDIDATES.length} 条更新候选，${localPdfPaths.length} 份本地 PDF。`
   );
 }
