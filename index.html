@@ -15,9 +15,42 @@
     />
     <meta property="og:type" content="website" />
     <title>肝胆胰疾病｜HPB Disease Atlas</title>
+    <link rel="canonical" href="https://924081448lsb-svg.github.io/hpb-guideline-atlas/" />
+    <meta property="og:url" content="https://924081448lsb-svg.github.io/hpb-guideline-atlas/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="肝胆胰疾病｜把最新证据，放在诊桌旁" />
+    <meta name="twitter:description" content="肝癌、胆道肿瘤、胰腺癌与胆管损伤指南、共识及研究的一站式证据入口。" />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./tools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://924081448lsb-svg.github.io/hpb-guideline-atlas/#website",
+            "url": "https://924081448lsb-svg.github.io/hpb-guideline-atlas/",
+            "name": "肝胆胰疾病 | HPB Disease Atlas",
+            "alternateName": "肝胆胰疾病证据导航",
+            "description": "面向肝胆胰疾病多学科诊疗的指南、专家共识与关键研究导航站。",
+            "inLanguage": "zh-CN",
+            "dateModified": "2026-11-30"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://924081448lsb-svg.github.io/hpb-guideline-atlas/#webpage",
+            "url": "https://924081448lsb-svg.github.io/hpb-guideline-atlas/",
+            "name": "肝胆胰疾病｜HPB Disease Atlas",
+            "isPartOf": {
+              "@id": "https://924081448lsb-svg.github.io/hpb-guideline-atlas/#website"
+            },
+            "inLanguage": "zh-CN",
+            "about": ["肝癌", "胆道肿瘤", "胰腺癌", "胆囊切除相关胆管损伤"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="page-noise" aria-hidden="true"></div>
@@ -65,7 +98,7 @@
             <path d="M20.1 15.5A8.5 8.5 0 0 1 8.5 3.9 8.5 8.5 0 1 0 20.1 15.5Z" />
           </svg>
         </button>
-        <button class="search-button" type="button" data-focus-search>
+        <button class="search-button" type="button" data-focus-search aria-label="打开全文检索">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m16 16 4 4" />
@@ -73,12 +106,37 @@
           <span>搜索指南</span>
           <kbd>/</kbd>
         </button>
+        <button
+          class="icon-button mobile-menu-toggle"
+          type="button"
+          id="mobileMenuToggle"
+          aria-label="打开导航菜单"
+          aria-controls="mobileNav"
+          aria-expanded="false"
+        >
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
       </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="移动端主导航" hidden>
+        <a href="#library"><span>01</span>指南库</a>
+        <a href="#fulltext"><span>02</span>全文检索</a>
+        <a href="#clinical"><span>03</span>临床快查</a>
+        <a href="#mdt"><span>04</span>MDT</a>
+        <a href="#compare"><span>05</span>版本对照</a>
+        <a href="#radar"><span>06</span>更新雷达</a>
+        <a href="#sources"><span>07</span>来源导航</a>
+      </nav>
     </header>
+    <div class="mobile-nav-scrim" id="mobileNavScrim" hidden></div>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
@@ -122,8 +180,8 @@
           </form>
           <div class="hero-meta">
             <div>
-              <strong id="totalGuidelineCount">40</strong>
-              <span>指南、共识与研究</span>
+              <strong id="totalGuidelineCount">42</strong>
+              <span>指南、共识与关键研究</span>
             </div>
             <div>
               <strong>3</strong>
@@ -136,10 +194,7 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="肝胆胰疾病数据图谱装饰">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
+        <aside class="hero-visual" aria-label="肝胆胰疾病证据图谱">
           <div class="anatomy-wrap">
             <svg
               class="anatomy"
@@ -157,7 +212,7 @@
                   <stop offset="1" stop-color="#b98734" />
                 </linearGradient>
                 <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".16" />
+                  <feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".12" />
                 </filter>
               </defs>
               <path
@@ -188,30 +243,17 @@
               <circle class="lesion-ring" cx="197" cy="244" r="25" />
             </svg>
           </div>
-
-          <div class="floating-card floating-card-one">
-            <span class="floating-kicker">LIVER / 2026</span>
-            <strong>肝癌诊疗指南</strong>
-            <span>国家卫健委 · 2026 版</span>
-          </div>
-          <div class="floating-card floating-card-two">
-            <span class="status-dot"></span>
-            <div>
-              <strong>NCCN LIVE</strong>
-              <span>官方页面持续更新</span>
-            </div>
-          </div>
-          <div class="floating-card floating-card-three">
-            <span class="floating-kicker">BTC / 2026.1</span>
-            <strong>ASCO Living</strong>
-            <span>晚期胆道肿瘤</span>
+          <div class="visual-note">
+            <span>证据导航原则</span>
+            <strong>版本、来源与原文入口分开呈现</strong>
+            <p>目录用于定位，临床决策仍须回到当前官方全文与勘误。</p>
           </div>
           <div class="visual-caption">
             <span>HCC</span>
             <span>BTC</span>
             <span>PDAC</span>
           </div>
-        </div>
+        </aside>
       </section>
 
       <section class="trust-strip" aria-label="资料库状态">
@@ -260,7 +302,7 @@
       <section class="fulltext-section section-shell" id="fulltext">
         <div class="section-heading">
           <div>
-            <div class="section-index">01 / FULL-TEXT SEARCH</div>
+            <div class="section-index">FULL-TEXT SEARCH</div>
             <h2>指南全文检索</h2>
             <p>直接检索站内 15 份 PDF，返回命中原文、指南名称、版本和可跳转页码。</p>
           </div>
@@ -338,12 +380,12 @@
       <section class="library-section section-shell" id="library">
         <div class="section-heading">
           <div>
-            <div class="section-index">02 / GUIDELINE LIBRARY</div>
+            <div class="section-index">GUIDELINE LIBRARY</div>
             <h2>指南 · 共识 · 研究</h2>
             <p>按疾病域、地区与证据类型筛选；指南推荐与原始研究分开展示。</p>
           </div>
           <div class="library-summary">
-            <span id="resultCount">40</span>
+            <span id="resultCount">42</span>
             <small>条证据记录</small>
           </div>
         </div>
@@ -374,7 +416,7 @@
           <div class="organ-tabs" role="tablist" aria-label="按疾病域筛选">
             <button class="organ-tab active" type="button" data-organ="all" role="tab">
               全部
-              <span id="allGuidelineCount">40</span>
+              <span id="allGuidelineCount">42</span>
             </button>
             <button class="organ-tab" type="button" data-organ="liver" role="tab">
               <i class="organ-color rust"></i>
@@ -478,7 +520,7 @@
         <div class="section-shell">
           <div class="section-heading light">
             <div>
-              <div class="section-index">03 / CLINICAL SHORTCUTS</div>
+              <div class="section-index">CLINICAL SHORTCUTS</div>
               <h2>从临床问题出发</h2>
               <p>不必记住完整指南目录，从一个具体决策节点进入。</p>
             </div>
@@ -491,45 +533,45 @@
           <div class="clinical-grid">
             <article class="clinical-card clinical-liver">
               <div class="clinical-card-top">
-                <span class="clinical-code">01 · HCC</span>
+                <span class="clinical-code">HCC</span>
                 <span class="clinical-organ">肝脏</span>
               </div>
               <h3>肝癌</h3>
               <p>从高危筛查到转化、切除与晚期系统治疗。</p>
               <div class="shortcut-links">
-                <button type="button" data-shortcut="筛查与诊断">筛查与诊断 <span>↗</span></button>
-                <button type="button" data-shortcut="分期评估">分期与肝功能 <span>↗</span></button>
-                <button type="button" data-shortcut="系统治疗">系统治疗 <span>↗</span></button>
+                <button type="button" data-shortcut="筛查与诊断">筛查与诊断</button>
+                <button type="button" data-shortcut="分期评估">分期与肝功能</button>
+                <button type="button" data-shortcut="系统治疗">系统治疗</button>
               </div>
               <div class="clinical-mark" aria-hidden="true">HCC</div>
             </article>
 
             <article class="clinical-card clinical-biliary">
               <div class="clinical-card-top">
-                <span class="clinical-code">02 · BILIARY</span>
+                <span class="clinical-code">BILIARY</span>
                 <span class="clinical-organ">胆道</span>
               </div>
               <h3>胆道疾病</h3>
               <p>覆盖胆道肿瘤与胆囊切除相关胆管损伤。</p>
               <div class="shortcut-links">
-                <button type="button" data-shortcut="胆管损伤">胆管损伤 <span>↗</span></button>
-                <button type="button" data-shortcut="肝内胆管癌">按肿瘤部位 <span>↗</span></button>
-                <button type="button" data-shortcut="修复时机">损伤修复与转诊 <span>↗</span></button>
+                <button type="button" data-shortcut="胆管损伤">胆管损伤</button>
+                <button type="button" data-shortcut="肝内胆管癌">按肿瘤部位</button>
+                <button type="button" data-shortcut="修复时机">损伤修复与转诊</button>
               </div>
               <div class="clinical-mark" aria-hidden="true">BIL</div>
             </article>
 
             <article class="clinical-card clinical-pancreas">
               <div class="clinical-card-top">
-                <span class="clinical-code">03 · PDAC</span>
+                <span class="clinical-code">PDAC</span>
                 <span class="clinical-organ">胰腺</span>
               </div>
               <h3>胰腺癌</h3>
               <p>围绕可切除性评估与围手术期治疗构建路径。</p>
               <div class="shortcut-links">
-                <button type="button" data-shortcut="可切除性">可切除性 <span>↗</span></button>
-                <button type="button" data-shortcut="新辅助">新辅助治疗 <span>↗</span></button>
-                <button type="button" data-shortcut="转移性治疗">转移性治疗 <span>↗</span></button>
+                <button type="button" data-shortcut="可切除性">可切除性</button>
+                <button type="button" data-shortcut="新辅助">新辅助治疗</button>
+                <button type="button" data-shortcut="转移性治疗">转移性治疗</button>
               </div>
               <div class="clinical-mark" aria-hidden="true">PDAC</div>
             </article>
@@ -656,7 +698,7 @@
       <section class="mdt-section section-shell" id="mdt">
         <div class="section-heading">
           <div>
-            <div class="section-index">06 / MDT WORKSHEET</div>
+            <div class="section-index">MDT WORKSHEET</div>
             <h2>MDT 一页纸</h2>
             <p>整理关键信息与待讨论问题，生成可打印、可复制的结构化摘要。数据只在当前浏览器内处理。</p>
           </div>
@@ -734,7 +776,7 @@
         <div class="section-shell">
           <div class="section-heading compare-heading">
             <div>
-              <div class="section-index">07 / VERSION DIFF</div>
+              <div class="section-index">VERSION DIFF</div>
               <h2>版本对照</h2>
               <p>选择指南版本，直接查看新增、强化、修订与不再推荐的内容。每项变化都回到原文位置。</p>
             </div>
@@ -770,7 +812,7 @@
       <section class="matrix-section section-shell" id="matrix">
         <div class="section-heading">
           <div>
-            <div class="section-index">08 / CROSS-GUIDELINE MATRIX</div>
+            <div class="section-index">CROSS-GUIDELINE MATRIX</div>
             <h2>指南间差异矩阵</h2>
             <p>围绕同一临床问题，横向查看中国、ASCO、ESMO 与 NCCN 的共识、差异和证据边界。</p>
           </div>
@@ -788,7 +830,7 @@
       <section class="radar-section section-shell" id="radar">
         <div class="section-heading">
           <div>
-            <div class="section-index">09 / UPDATE RADAR</div>
+            <div class="section-index">UPDATE RADAR</div>
             <h2>PubMed 更新雷达</h2>
             <p>联网检索近期指南类文献，提供线索；是否适用于具体患者仍需阅读原文。</p>
           </div>
@@ -868,7 +910,7 @@
         <div class="section-shell">
           <div class="section-heading">
             <div>
-              <div class="section-index">10 / PRIMARY SOURCES</div>
+              <div class="section-index">PRIMARY SOURCES</div>
               <h2>直达原始来源</h2>
               <p>建议收藏这些官方入口，版本与登录要求以来源网站为准。</p>
             </div>
@@ -880,7 +922,7 @@
       <section class="method-section">
         <div class="section-shell method-grid">
           <div class="method-intro">
-            <div class="section-index">OUR METHOD</div>
+            <div class="section-index">SOURCES &amp; METHOD</div>
             <h2>如何判定“最新”</h2>
             <p>
               单一发布日期并不足以代表临床最新状态。资料库同时保留正式出版日期、

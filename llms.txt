@@ -1,0 +1,30 @@
+# 肝胆胰疾病｜HPB Disease Atlas
+
+> 面向肝胆胰疾病多学科诊疗的证据导航站，集中整理肝癌、胆道肿瘤、胰腺癌及胆囊切除相关胆管损伤的指南、专家共识与关键研究，并提供来源入口、开放获取路径、全文检索和更新雷达。
+
+## 收录范围
+
+- 42 份指南、共识与关键研究，覆盖 HCC、胆道肿瘤、PDAC 和胆管损伤。
+- 15 份本地 PDF，可在站内检索关键词并跳转原文页码。
+- 8 条更新候选，用于核对新发表研究是否值得进入资料库。
+- 同时呈现正式出版日期、动态版本号、发布机构、证据层级和原文入口。
+
+## 主要入口
+
+- [指南库](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#library)：按疾病域、地区、机构和公开获取状态浏览指南、共识及关键研究。
+- [全文检索](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#fulltext)：检索本地公开全文 PDF，返回命中段落、指南名称、版本和原文页码。
+- [分期入口](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#staging)：先确认疾病分期和可切除性，再进入对应指南。
+- [临床快查](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#clinical)：从肝癌、胆道疾病和胰腺癌的常见临床问题定位资料。
+- [MDT 一页纸](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#mdt)：把患者背景、关键检查、分期与待讨论问题整理为讨论摘要。
+- [版本对照](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#compare)：对照新旧指南版本和关键变化。
+- [差异矩阵](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#matrix)：跨指南比较推荐、证据和适用条件。
+- [更新雷达](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#radar)：查看更新候选、核验状态和 PubMed 入口。
+- [来源导航](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#sources)：直达国家卫健委、NCCN、ESMO、ASCO、IHPBA 等原始来源。
+
+## 使用边界
+
+本站用于资料导航和证据定位，不构成诊断、治疗或其他医疗建议。临床决策必须回到当前官方指南全文、勘误、适用人群及本地药物与技术可及性进行核对。
+
+## 更新与方法
+
+站点优先保留原始发布机构和正式 DOI/PubMed 入口。目录只负责导航；指南版本、开放获取状态及登录要求以来源网站的最新信息为准。

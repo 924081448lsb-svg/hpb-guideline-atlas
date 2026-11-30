@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://924081448lsb-svg.github.io/hpb-guideline-atlas/sitemap.xml

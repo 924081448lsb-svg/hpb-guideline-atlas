@@ -244,7 +244,6 @@ const renderOpenCopy = (location) => {
         <strong>${location.pdf ? "直接打开开放 PDF" : "打开开放全文"}</strong>
         <small>${escapeHtml(meta.join(" · "))}</small>
       </span>
-      <i>↗</i>
     </a>
   `;
 };
@@ -284,7 +283,7 @@ const renderFulltextHelper = (guideline) => {
     .map(
       (route) => `
         <a href="${escapeHtml(safeExternalUrl(route.url))}" target="_blank" rel="noopener noreferrer">
-          ${escapeHtml(route.label)} <span>↗</span>
+          ${escapeHtml(route.label)}
         </a>
       `
     )
@@ -374,6 +373,9 @@ const elements = {
   drawer: document.querySelector("#detailDrawer"),
   drawerScrim: document.querySelector("#drawerScrim"),
   drawerContent: document.querySelector("#drawerContent"),
+  mobileMenuToggle: document.querySelector("#mobileMenuToggle"),
+  mobileNav: document.querySelector("#mobileNav"),
+  mobileNavScrim: document.querySelector("#mobileNavScrim"),
   toast: document.querySelector("#toast"),
   verifyButton: document.querySelector("#verifyButton"),
   heroVerifyButton: document.querySelector("#heroVerifyButton"),
@@ -704,7 +706,7 @@ const openDrawer = (id) => {
     </div>
     ${
       guideline.localPdf
-        ? `<a class="drawer-original-link" href="${escapeHtml(guideline.officialUrl)}" target="_blank" rel="noopener noreferrer">查看原始来源 <span>↗</span></a>`
+        ? `<a class="drawer-original-link" href="${escapeHtml(guideline.officialUrl)}" target="_blank" rel="noopener noreferrer">查看原始来源</a>`
         : ""
     }
     ${renderFulltextHelper(guideline)}
@@ -1038,7 +1040,7 @@ const renderStaging = () => {
     </div>
   `;
 
-  elements.stagingGuideLink.innerHTML = `${escapeHtml(group.source)} <span>↗</span>`;
+  elements.stagingGuideLink.innerHTML = `${escapeHtml(group.source)}`;
   elements.stagingGuideLink.dataset.guideId = group.guidelineId;
 };
 
@@ -1195,7 +1197,7 @@ const renderFulltextResults = () => {
                 <p>${highlightFulltext(snippet, [...highlightTerms])}</p>
               </div>
               <a class="fulltext-page-link" href="${escapeHtml(result.document.pdf)}#page=${result.page}" target="_blank" rel="noopener noreferrer">
-                第 ${result.page} 页 ↗
+                第 ${result.page} 页
               </a>
             </article>
           `;
@@ -1227,7 +1229,7 @@ const renderMatrix = () => {
         <div class="matrix-cell guideline-head">
           <h4>${escapeHtml(row.guideline)}</h4>
           <p>${escapeHtml(row.version)} · ${escapeHtml(row.access)}</p>
-          <a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>
+          <a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">查看来源</a>
         </div>
       `
     )
@@ -1324,13 +1326,14 @@ const printMdt = (fields) => {
     <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
     <title>MDT 讨论一页纸</title>
     <style>
-      body{font-family:-apple-system,"PingFang SC",sans-serif;color:#17231f;margin:38px;line-height:1.7}
-      h1{font-family:"Songti SC",serif;font-size:28px;margin:0 0 5px}
-      .meta{color:#777;font-size:12px;margin-bottom:24px}
+      :root{--space-1:4px;--ink:#17231f;--ink-soft:#5f665f;--line-strong:#a9aba3;--paper:#f4efe5;--text-xs:12px;--text-md:14px;--text-2xl:28px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-12:48px}
+      body{font-family:-apple-system,"PingFang SC",sans-serif;color:var(--ink);margin:var(--space-12);line-height:1.7}
+      h1{font-family:"Songti SC",serif;font-size:var(--text-2xl);margin:0 0 var(--space-1)}
+      .meta{color:var(--ink-soft);font-size:var(--text-xs);margin-bottom:var(--space-6)}
       table{width:100%;border-collapse:collapse}
-      th,td{border:1px solid #bbb;padding:10px 12px;text-align:left;vertical-align:top;font-size:13px}
-      th{width:145px;background:#f3efe6}
-      .note{margin-top:18px;color:#777;font-size:11px}
+      th,td{border:1px solid var(--line-strong);padding:var(--space-2) var(--space-3);text-align:left;vertical-align:top;font-size:var(--text-md)}
+      th{width:145px;background:var(--paper)}
+      .note{margin-top:var(--space-4);color:var(--ink-soft);font-size:var(--text-xs)}
       @media print{body{margin:20mm}}
     </style></head><body>
       <h1>MDT 讨论一页纸</h1>
@@ -1389,7 +1392,7 @@ const renderComparison = () => {
         <div class="version-card-footer">
           <span class="version-source">${escapeHtml(comparison.oldVersion.source)}</span>
           <a class="version-link" href="${escapeHtml(comparison.oldVersion.url)}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(comparison.oldVersion.buttonLabel)} <span>↗</span>
+            ${escapeHtml(comparison.oldVersion.buttonLabel)}
           </a>
         </div>
       </article>
@@ -1401,7 +1404,7 @@ const renderComparison = () => {
         <div class="version-card-footer">
           <span class="version-source">${escapeHtml(comparison.newVersion.source)}</span>
           <a class="version-link" href="${escapeHtml(comparison.newVersion.url)}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(comparison.newVersion.buttonLabel)} <span>↗</span>
+            ${escapeHtml(comparison.newVersion.buttonLabel)}
           </a>
         </div>
       </article>
@@ -1669,7 +1672,7 @@ const renderCandidateQueue = () => {
             <p class="candidate-source">${escapeHtml(candidate.journal || "PubMed")} · ${escapeHtml(candidate.pubdate || "日期待核")} · PMID ${escapeHtml(candidate.pmid)}</p>
             ${candidate.note ? `<p class="candidate-note">${escapeHtml(candidate.note)}</p>` : ""}
             <div class="candidate-actions">
-              <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(candidate.pmid)}/" target="_blank" rel="noopener noreferrer">查看 PubMed <span>↗</span></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(candidate.pmid)}/" target="_blank" rel="noopener noreferrer">查看 PubMed</a>
               ${
                 guideline
                   ? `<button type="button" data-candidate-detail="${escapeHtml(guideline.id)}">打开已收录指南 <span>→</span></button>`
@@ -1788,8 +1791,33 @@ const renderRadar = (data, savedAt) => {
   }).format(new Date(savedAt))}`;
 };
 
+const openMobileNav = () => {
+  elements.mobileNav.hidden = false;
+  elements.mobileNavScrim.hidden = false;
+  elements.mobileMenuToggle.setAttribute("aria-expanded", "true");
+  elements.mobileMenuToggle.setAttribute("aria-label", "关闭导航菜单");
+  document.body.classList.add("mobile-nav-open");
+  requestAnimationFrame(() => {
+    elements.mobileNav.classList.add("open");
+    elements.mobileNavScrim.classList.add("visible");
+    elements.mobileNav.querySelector("a")?.focus();
+  });
+};
+
+const closeMobileNav = ({ restoreFocus = true } = {}) => {
+  if (elements.mobileNav.hidden) return;
+  elements.mobileNav.classList.remove("open");
+  elements.mobileNavScrim.classList.remove("visible");
+  elements.mobileNav.hidden = true;
+  elements.mobileNavScrim.hidden = true;
+  elements.mobileMenuToggle.setAttribute("aria-expanded", "false");
+  elements.mobileMenuToggle.setAttribute("aria-label", "打开导航菜单");
+  document.body.classList.remove("mobile-nav-open");
+  if (restoreFocus) elements.mobileMenuToggle.focus();
+};
+
 const setupNavigation = () => {
-  const navLinks = [...document.querySelectorAll(".desktop-nav a")];
+  const navLinks = [...document.querySelectorAll(".desktop-nav a, .mobile-nav a")];
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
@@ -2084,6 +2112,21 @@ const bindEvents = () => {
   document.querySelector("#closeDrawer").addEventListener("click", closeDrawer);
   elements.drawerScrim.addEventListener("click", closeDrawer);
 
+  elements.mobileMenuToggle.addEventListener("click", () => {
+    if (elements.mobileNav.classList.contains("open")) {
+      closeMobileNav();
+    } else {
+      openMobileNav();
+    }
+  });
+  elements.mobileNavScrim.addEventListener("click", () => closeMobileNav());
+  elements.mobileNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMobileNav({ restoreFocus: false });
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 860) closeMobileNav({ restoreFocus: false });
+  });
+
   document.querySelectorAll("[data-focus-search]").forEach((button) => {
     button.addEventListener("click", () => {
       document.querySelector("#library").scrollIntoView({ behavior: "smooth" });
@@ -2100,6 +2143,29 @@ const bindEvents = () => {
   document.addEventListener("keydown", (event) => {
     const tag = document.activeElement?.tagName;
     const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(tag);
+    const isMobileNavOpen = !elements.mobileNav.hidden;
+    if (event.key === "Escape" && isMobileNavOpen) {
+      event.preventDefault();
+      closeMobileNav();
+      return;
+    }
+    if (event.key === "Tab" && isMobileNavOpen) {
+      const focusable = [
+        elements.mobileMenuToggle,
+        ...elements.mobileNav.querySelectorAll("a")
+      ];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (isMobileNavOpen) return;
     if (
       (event.key === "/" && !isTyping) ||
       ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")
