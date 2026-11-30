@@ -865,3 +865,242 @@
     padding: 12px;
   }
 }
+
+/* Final tech-console overrides for search, MDT and cross-guideline matrix */
+.hero-search,
+.fulltext-searchbar,
+.mdt-workbench,
+.matrix-shell {
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.hero-search button,
+.fulltext-organ-filters button.active,
+.mdt-summary-actions button:first-child {
+  border-color: var(--green-mid);
+  background: var(--green-mid);
+  color: var(--paper);
+}
+
+.fulltext-index-status {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--green-mid) 8%, var(--surface));
+  color: var(--ink-soft);
+}
+
+.fulltext-index-status span {
+  background: var(--green-mid);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--green-mid) 55%, transparent);
+}
+
+.fulltext-panel,
+.mdt-preview {
+  background:
+    linear-gradient(rgba(88, 212, 231, 0.08), rgba(88, 212, 231, 0.02)),
+    var(--green-surface);
+}
+
+.fulltext-searchbar {
+  border-color: var(--line-strong);
+}
+
+.fulltext-searchbar:focus-within {
+  outline-color: var(--green-mid);
+}
+
+.fulltext-searchbar button {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--green-mid) 9%, transparent);
+  color: var(--green-mid);
+}
+
+.fulltext-searchbar button:hover,
+.fulltext-searchbar button:focus-visible {
+  border-color: var(--green-mid);
+  background: color-mix(in srgb, var(--green-mid) 16%, transparent);
+}
+
+.fulltext-organ-filters button,
+.fulltext-examples button {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+  color: var(--text-on-green-muted);
+}
+
+.fulltext-organ-filters button:hover,
+.fulltext-examples button:hover {
+  border-color: var(--green-mid);
+  background: color-mix(in srgb, var(--green-mid) 11%, transparent);
+  color: var(--text-on-green);
+}
+
+.fulltext-placeholder span,
+.matrix-status span,
+.matrix-summary-copy span {
+  color: var(--green-mid);
+}
+
+.fulltext-result mark {
+  background: color-mix(in srgb, var(--green-mid) 22%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--green-mid);
+}
+
+.fulltext-page-link {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--green-mid) 8%, var(--surface));
+  color: var(--green-mid);
+}
+
+.fulltext-page-link:hover {
+  border-color: var(--green-mid);
+  background: color-mix(in srgb, var(--green-mid) 15%, var(--surface));
+  color: var(--green-mid);
+}
+
+.mdt-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(88, 212, 231, 0.06), transparent 30rem),
+    var(--paper-deep);
+}
+
+.mdt-form {
+  border-right-color: var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.mdt-field input,
+.mdt-field select,
+.mdt-field textarea {
+  border-color: var(--line-strong);
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.mdt-field input::placeholder,
+.mdt-field textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.mdt-field input:focus,
+.mdt-field select:focus,
+.mdt-field textarea:focus {
+  border-color: var(--green-mid);
+  outline-color: var(--green-mid);
+  background: var(--surface);
+}
+
+.mdt-summary-head,
+.mdt-summary-item {
+  border-color: color-mix(in srgb, var(--accent-on-green) 20%, transparent);
+}
+
+.mdt-summary-actions button {
+  border-color: color-mix(in srgb, var(--accent-on-green) 30%, transparent);
+  background: color-mix(in srgb, var(--accent-on-green) 8%, transparent);
+  color: var(--text-on-green);
+}
+
+.mdt-summary-actions button:hover {
+  border-color: var(--accent-on-green);
+  background: color-mix(in srgb, var(--accent-on-green) 14%, transparent);
+}
+
+.mdt-summary-actions button:first-child:hover {
+  background: var(--accent-on-green);
+  color: var(--paper);
+}
+
+.matrix-shell {
+  border-color: var(--line-strong);
+}
+
+.matrix-question-tabs {
+  border-bottom-color: var(--line);
+  background: var(--paper-deep);
+}
+
+.matrix-question-tab {
+  color: var(--ink-soft);
+}
+
+.matrix-question-tab:hover {
+  background: color-mix(in srgb, var(--green-mid) 7%, transparent);
+  color: var(--ink);
+}
+
+.matrix-question-tab.active {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--green-mid) 10%, var(--surface));
+  color: var(--green-mid);
+  box-shadow: inset 0 2px 0 var(--green-mid);
+}
+
+.matrix-content {
+  background:
+    linear-gradient(135deg, rgba(88, 212, 231, 0.035), transparent 46%),
+    var(--surface);
+}
+
+.matrix-scroll {
+  border: 1px solid var(--line-strong);
+  background: var(--paper-deep);
+}
+
+.matrix-table {
+  background: var(--line);
+  gap: 1px;
+}
+
+.matrix-cell {
+  border: 0;
+  background: var(--surface);
+}
+
+.matrix-cell:nth-child(-n + 4),
+.matrix-cell.guideline-head {
+  background: color-mix(in srgb, var(--green-mid) 7%, var(--surface));
+}
+
+.matrix-cell.row-label {
+  background: color-mix(in srgb, var(--green-mid) 5%, var(--paper-deep));
+  color: var(--ink-soft);
+}
+
+.matrix-cell.guideline-head a,
+.matrix-consensus strong {
+  color: var(--green-mid);
+}
+
+.matrix-cell.guideline-head a:hover {
+  color: var(--accent-on-green);
+}
+
+.matrix-cell.body {
+  color: var(--ink-soft);
+}
+
+.matrix-cell.body.difference {
+  border-left: 2px solid var(--green-mid);
+  background: color-mix(in srgb, var(--green-mid) 13%, var(--surface));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green-mid) 13%, transparent);
+}
+
+.matrix-consensus div {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--green-mid) 5%, var(--paper-deep));
+}
+
+.matrix-consensus div:last-child strong {
+  color: var(--accent-on-green);
+}
+
+@media (max-width: 1120px) {
+  .mdt-form {
+    border-bottom-color: var(--line);
+  }
+}

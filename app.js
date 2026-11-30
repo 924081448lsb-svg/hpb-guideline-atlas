@@ -816,15 +816,23 @@ const applyClinicalShortcut = (query) => {
 };
 
 const setupTheme = () => {
-  const stored = localStorage.getItem("hpb-theme");
-  if (stored) {
-    document.documentElement.dataset.theme = stored;
-  }
+  const stored = localStorage.getItem("hpb-theme") || "dark";
+
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("hpb-theme", theme);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.content = theme === "dark" ? "#071019" : "#eef5f7";
+    }
+  };
+
+  applyTheme(stored);
+
   document.querySelector(".theme-toggle").addEventListener("click", () => {
     const next =
       document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("hpb-theme", next);
+    applyTheme(next);
   });
 };
 
@@ -1326,7 +1334,7 @@ const printMdt = (fields) => {
     <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
     <title>MDT 讨论一页纸</title>
     <style>
-      :root{--space-1:4px;--ink:#17231f;--ink-soft:#5f665f;--line-strong:#a9aba3;--paper:#f4efe5;--text-xs:12px;--text-md:14px;--text-2xl:28px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-12:48px}
+      :root{--space-1:4px;--ink:#17333b;--ink-soft:#526970;--line-strong:#a8bbc0;--paper:#edf5f7;--text-xs:12px;--text-md:14px;--text-2xl:28px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-12:48px}
       body{font-family:-apple-system,"PingFang SC",sans-serif;color:var(--ink);margin:var(--space-12);line-height:1.7}
       h1{font-family:"Songti SC",serif;font-size:var(--text-2xl);margin:0 0 var(--space-1)}
       .meta{color:var(--ink-soft);font-size:var(--text-xs);margin-bottom:var(--space-6)}
