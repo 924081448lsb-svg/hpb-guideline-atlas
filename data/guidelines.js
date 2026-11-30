@@ -1185,6 +1185,68 @@ export const GUIDELINES = [
       "Efficacy of Intraoperative vs Preoperative Indocyanine Green Administration for Near-Infrared Cholangiography During Laparoscopic Cholecystectomy: An Open-Label, Noninferiority, Randomized Controlled Trial."
   },
   {
+    id: "hcc-imbrave050-adjuvant-updated-2026",
+    title: "IMbrave050 更新分析：高危 HCC 根治后辅助阿替利珠单抗联合贝伐珠单抗",
+    shortTitle: "IMbrave050 高危 HCC 辅助治疗",
+    organ: "liver",
+    region: "international",
+    type: "research",
+    source: "Journal of Hepatology / 全球多中心",
+    sourceShort: "J Hepatol",
+    displayVersion: "2026 更新分析",
+    updatedAt: "2026-06-01",
+    updatedLabel: "2026.06 更新发表",
+    featured: false,
+    status: "3 期随机试验更新分析",
+    access: "abstract",
+    summary:
+      "668 例根治性切除或消融后的高复发风险 HCC：首次中期分析 RFS HR 0.72（95% CI 0.53–0.98），但更新分析 RFS HR 为 0.90（95% CI 0.72–1.12），早期信号未保持；中位随访约 35.1 个月，中位 RFS 33.2 vs 36.0 个月。OS 仍未成熟（HR 1.26，95% CI 0.85–1.87）。",
+    why:
+      "适合用来解释“早期阳性信号为什么必须等更新随访”。更新结果不支持把阿替利珠单抗联合贝伐珠单抗作为 HCC 辅助常规治疗；OS 数据未成熟，不能据此推断总生存获益或损害。",
+    scope: ["辅助治疗", "免疫联合抗血管生成", "无复发生存", "总生存", "高危 HCC"],
+    officialUrl: "https://pubmed.ncbi.nlm.nih.gov/41580093/",
+    officialLabel: "查看 PubMed 摘要与原文入口",
+    accessNote:
+      "这是更新分析，不是新的指南推荐。早期 RFS 信号未在更新后保持，临床决策仍需结合现行指南与患者选择。",
+    doi: "10.1016/j.jhep.2026.01.006",
+    pmid: "41580093",
+    citation:
+      "Yopp A, Chen M, Cheng AL, et al. Updated data from IMbrave050: Adjuvant atezolizumab plus bevacizumab for high-risk hepatocellular carcinoma. J Hepatol. 2026;84(6):1102-1111. doi:10.1016/j.jhep.2026.01.006",
+    pubmedTitle:
+      "Updated data from IMbrave050: Adjuvant atezolizumab plus bevacizumab for high-risk hepatocellular carcinoma."
+  },
+  {
+    id: "hcc-keynote-937-adjuvant-2026",
+    title: "KEYNOTE-937：HCC 根治后辅助帕博利珠单抗随机 3 期试验",
+    shortTitle: "KEYNOTE-937 HCC 术后单药免疫",
+    organ: "liver",
+    region: "international",
+    type: "research",
+    source: "ClinicalTrials.gov / Merck Sharp & Dohme",
+    sourceShort: "NCT03867084",
+    displayVersion: "注册结果（2026-04-24 更新）",
+    updatedAt: "2026-04-24",
+    updatedLabel: "2026.04 结果更新",
+    featured: false,
+    status: "3 期随机试验注册结果",
+    access: "open",
+    summary:
+      "959 例根治性切除或局部消融后达到完整影像学缓解的 HCC，随机接受帕博利珠单抗 200 mg 或安慰剂，最多 17 周期。中位随访约 50.7 个月，中位 RFS 46.7 vs 45.5 个月，RFS HR 1.06（95% CI 0.88–1.26；p=0.719），结果阴性；两组中位 OS 均未达到。",
+    why:
+      "用于说明术后单药免疫治疗未能改善 RFS。该结论只针对本试验的帕博利珠单抗单药方案，不能外推为所有免疫治疗或围手术期联合方案均无效。",
+    scope: ["辅助治疗", "单药免疫治疗", "无复发生存", "总生存", "注册结果"],
+    officialUrl: "https://clinicaltrials.gov/study/NCT03867084?tab=results",
+    officialLabel: "查看 ClinicalTrials.gov 注册结果",
+    accessNote:
+      "当前公开来源为试验注册结果，尚无 PubMed 题名论文记录；不能把注册结果当作指南推荐，也不能据此给该试验补写 PMID 或 DOI。",
+    doi: "",
+    pmid: "",
+    citation:
+      "Merck Sharp & Dohme LLC. A Phase 3 Double-blinded, Two-arm Study to Evaluate the Safety and Efficacy of Pembrolizumab (MK-3475) Versus Placebo as Adjuvant Therapy in Participants With Hepatocellular Carcinoma and Complete Radiological Response After Surgical Resection or Local Ablation (KEYNOTE-937). ClinicalTrials.gov identifier: NCT03867084. Results updated April 24, 2026.",
+    pubmedTitle:
+      "KEYNOTE-937 adjuvant pembrolizumab versus placebo hepatocellular carcinoma complete radiological response surgical resection local ablation"
+  },
+  {
     id: "hcc-cares-009-perioperative-2025",
     title: "CARES-009：可切除中高危复发 HCC 围手术期卡瑞利珠单抗联合利沃塞尼随机试验",
     shortTitle: "CARES-009 HCC 围手术期治疗",

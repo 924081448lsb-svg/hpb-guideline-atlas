@@ -4229,6 +4229,433 @@ footer .brand-copy small {
   margin: 0;
 }
 
+.popular-section {
+  position: relative;
+  padding-top: 108px;
+  padding-bottom: 112px;
+}
+
+.popular-section::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 1%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.popular-heading,
+.popular-feature,
+.popular-boundary,
+.popular-evidence-heading,
+.popular-evidence-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.popular-note {
+  max-width: 228px;
+  padding: 13px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.popular-note span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.popular-feature {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 38px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--teal-soft) 76%, transparent), transparent 31%),
+    linear-gradient(135deg, color-mix(in srgb, var(--gold-soft) 28%, transparent), transparent 48%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.popular-feature::after {
+  content: "WATCH";
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: clamp(72px, 10vw, 132px);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+.popular-video-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.popular-video-frame {
+  position: relative;
+  max-width: 430px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: #07110e;
+  box-shadow:
+    0 24px 55px rgba(9, 25, 20, 0.28),
+    0 0 0 8px color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.popular-video-frame::before {
+  content: "";
+  display: block;
+  padding-top: 177.78%;
+}
+
+.popular-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #07110e;
+}
+
+.popular-video-meta {
+  max-width: 430px;
+  margin: 16px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-faint);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.popular-video-meta span:last-child {
+  text-align: right;
+}
+
+.popular-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.popular-kicker {
+  color: var(--teal);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.popular-copy h3 {
+  max-width: 660px;
+  margin: 13px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.popular-lead {
+  max-width: 650px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.popular-concepts {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.popular-concepts div {
+  min-height: 92px;
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+}
+
+.popular-concepts div:last-child {
+  border-right: 0;
+}
+
+.popular-concepts strong {
+  color: var(--rust);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.popular-concepts span {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.popular-summary {
+  margin: 22px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.popular-conclusion {
+  margin-top: 19px;
+  padding: 15px 17px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: var(--paper-deep);
+}
+
+.popular-conclusion span {
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.popular-conclusion p {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.popular-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.popular-actions a,
+.popular-actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 9px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.popular-primary {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.popular-primary span {
+  transition: transform 0.2s ease;
+}
+
+.popular-primary:hover span {
+  transform: translateY(3px);
+}
+
+.popular-actions button {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.popular-actions button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.popular-boundary {
+  margin-top: 18px;
+  padding: 17px 20px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.popular-boundary strong {
+  color: var(--rust);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.popular-boundary p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.popular-evidence-heading {
+  margin-top: 58px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.popular-evidence-heading span {
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.popular-evidence-heading h3 {
+  margin: 7px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.popular-evidence-heading p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 10px;
+  text-align: right;
+}
+
+.popular-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.popular-evidence-card {
+  position: relative;
+  min-height: 230px;
+  padding: 24px 22px 20px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.popular-evidence-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  opacity: 0.78;
+}
+
+.popular-evidence-card:hover {
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+.popular-evidence-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.popular-evidence-code {
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.popular-evidence-card strong {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.popular-evidence-result {
+  margin-top: 12px;
+  color: var(--rust);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.popular-evidence-card p {
+  margin: 9px 0 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.72;
+}
+
+.popular-evidence-link {
+  margin-top: auto;
+  padding-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-faint);
+  font-size: 9px;
+}
+
+.popular-evidence-link i {
+  color: var(--teal);
+  font-style: normal;
+  transition: transform 0.2s ease;
+}
+
+.popular-evidence-card:hover .popular-evidence-link i {
+  transform: translateX(3px);
+}
+
+
 @media (max-width: 1120px) {
   .hero {
     grid-template-columns: 1fr 0.82fr;
@@ -4475,6 +4902,43 @@ footer .brand-copy small {
   .surgery-card-foot small {
     width: 100%;
     margin-left: 0;
+  }
+
+  .popular-section {
+    padding-top: 82px;
+    padding-bottom: 88px;
+  }
+
+  .popular-feature {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 28px;
+  }
+
+  .popular-video-frame {
+    max-width: 380px;
+  }
+
+  .popular-video-meta {
+    max-width: 380px;
+  }
+
+  .popular-copy h3 {
+    max-width: 720px;
+    font-size: clamp(38px, 7vw, 52px);
+  }
+
+  .popular-boundary {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .popular-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .popular-evidence-card {
+    min-height: 190px;
   }
 
   .clinical-section {
@@ -4887,6 +5351,130 @@ footer .brand-copy small {
   .surgery-card-foot a,
   .surgery-card-foot button {
     min-height: 30px;
+  }
+
+  .popular-section {
+    padding-top: 68px;
+    padding-bottom: 72px;
+  }
+
+  .popular-section::before {
+    top: 24px;
+    left: -18%;
+    width: 220px;
+    height: 220px;
+  }
+
+  .popular-note {
+    width: 100%;
+    max-width: none;
+  }
+
+  .popular-feature {
+    gap: 27px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .popular-video-frame {
+    max-width: none;
+    border-radius: 16px;
+    box-shadow:
+      0 18px 38px rgba(9, 25, 20, 0.24),
+      0 0 0 4px color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+
+  .popular-video-meta {
+    max-width: none;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 4px;
+  }
+
+  .popular-video-meta span:last-child {
+    text-align: left;
+  }
+
+  .popular-copy h3 {
+    margin-top: 11px;
+    font-size: clamp(30px, 9.5vw, 39px);
+    line-height: 1.12;
+  }
+
+  .popular-lead {
+    font-size: 13px;
+    line-height: 1.78;
+  }
+
+  .popular-concepts {
+    grid-template-columns: 1fr;
+    margin-top: 21px;
+  }
+
+  .popular-concepts div {
+    min-height: 0;
+    padding: 13px 2px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .popular-concepts div:last-child {
+    border-bottom: 0;
+  }
+
+  .popular-concepts span {
+    margin-top: 6px;
+  }
+
+  .popular-summary {
+    margin-top: 19px;
+    font-size: 12px;
+    line-height: 1.82;
+  }
+
+  .popular-conclusion {
+    padding: 14px 15px;
+  }
+
+  .popular-conclusion p {
+    font-size: 17px;
+  }
+
+  .popular-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .popular-actions a,
+  .popular-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .popular-boundary {
+    padding: 16px;
+  }
+
+  .popular-evidence-heading {
+    margin-top: 46px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .popular-evidence-heading h3 {
+    font-size: 28px;
+  }
+
+  .popular-evidence-heading p {
+    max-width: none;
+    text-align: left;
+  }
+
+  .popular-evidence-card {
+    min-height: 185px;
+    padding: 22px 19px 18px;
   }
 
   .clinical-section {

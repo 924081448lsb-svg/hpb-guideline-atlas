@@ -43,6 +43,7 @@
         <a href="#fulltext">全文检索</a>
         <a href="#clinical">临床快查</a>
         <a href="#surgery">手术专题</a>
+        <a href="#popular">科普专栏</a>
         <a href="#mdt">MDT</a>
         <a href="#compare">版本对照</a>
         <a href="#radar">更新雷达</a>
@@ -569,10 +570,93 @@
         </div>
       </section>
 
+      <section class="popular-section section-shell" id="popular">
+        <div class="section-heading popular-heading">
+          <div>
+            <div class="section-index">05 / PATIENT EDUCATION</div>
+            <h2>科普专栏</h2>
+            <p>把研究里的数字翻译成能听懂的话，同时保留适用人群、终点差异和治疗代价。</p>
+          </div>
+          <div class="popular-note">
+            <span>PUBLIC EDUCATION</span>
+            科普内容不替代个体诊疗
+          </div>
+        </div>
+
+        <article class="popular-feature" aria-labelledby="popularVideoTitle">
+          <div class="popular-video-panel">
+            <div class="popular-video-frame">
+              <video
+                id="popularVideo"
+                controls
+                playsinline
+                preload="metadata"
+                poster="./assets/images/hcc-perioperative-feynman-cover.png"
+              >
+                <source src="./assets/videos/hcc-perioperative-feynman-v6.mp4" type="video/mp4" />
+                您的浏览器不支持视频播放，可
+                <a href="./assets/videos/hcc-perioperative-feynman-v6.mp4">下载视频</a>。
+              </video>
+            </div>
+            <div class="popular-video-meta">
+              <span>1080 × 1920 · 05:00</span>
+              <span>费曼式讲解 · 简体中文字幕</span>
+            </div>
+          </div>
+
+          <div class="popular-copy">
+            <div class="popular-kicker">EP. 01 · HCC PERIOPERATIVE</div>
+            <h3 id="popularVideoTitle">肝癌切掉就够了吗？三项研究讲清术后加药</h3>
+            <p class="popular-lead">
+              先用人话说：肝癌手术像拔草，拔掉看得见的肿瘤，不等于土里没有草籽。真正要问的是三件事——能不能减少复发、能不能活得更久、代价是什么。
+            </p>
+            <div class="popular-concepts">
+              <div>
+                <strong>RFS</strong>
+                <span>从治疗后到复发或被查出来的时间</span>
+              </div>
+              <div>
+                <strong>EFS</strong>
+                <span>到复发、死亡等预定事件的时间</span>
+              </div>
+              <div>
+                <strong>OS</strong>
+                <span>总生存，也就是最终活多久</span>
+              </div>
+            </div>
+            <p class="popular-summary">
+              IMbrave050 的早期 RFS 信号没有在更新后保持；KEYNOTE-937 不支持术后单药免疫；CARES-009 的围手术期联合方案改善 EFS，但 OS 尚未成熟，且治疗毒性不容忽视。
+            </p>
+            <div class="popular-conclusion">
+              <span>一句话结论</span>
+              <p>能切先切、术后主动监测仍是基本盘；新方案有前景，但还不是全球标准。</p>
+            </div>
+            <div class="popular-actions">
+              <a class="popular-primary" href="#popularEvidence">查看对应研究 <span>↓</span></a>
+              <button type="button" data-copy-video-script>复制发布文案</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="popular-boundary">
+          <strong>观看时请记住</strong>
+          <p>视频面向公众解释研究，不构成诊断或治疗建议。是否采用围手术期治疗，需要由 MDT 结合分期、肝功能、复发风险、禁忌证与当地可及性判断。</p>
+        </div>
+
+        <div class="popular-evidence-heading" id="popularEvidence">
+          <div>
+            <span>RESEARCH BEHIND THE VIDEO</span>
+            <h3>视频背后的三项研究</h3>
+          </div>
+          <p>点击研究记录可查看完整摘要、关键边界和原始来源。</p>
+        </div>
+        <div class="popular-evidence-grid" id="popularEvidenceGrid"></div>
+      </section>
+
       <section class="mdt-section section-shell" id="mdt">
         <div class="section-heading">
           <div>
-            <div class="section-index">05 / MDT WORKSHEET</div>
+            <div class="section-index">06 / MDT WORKSHEET</div>
             <h2>MDT 一页纸</h2>
             <p>整理关键信息与待讨论问题，生成可打印、可复制的结构化摘要。数据只在当前浏览器内处理。</p>
           </div>
@@ -650,7 +734,7 @@
         <div class="section-shell">
           <div class="section-heading compare-heading">
             <div>
-              <div class="section-index">06 / VERSION DIFF</div>
+              <div class="section-index">07 / VERSION DIFF</div>
               <h2>版本对照</h2>
               <p>选择指南版本，直接查看新增、强化、修订与不再推荐的内容。每项变化都回到原文位置。</p>
             </div>
@@ -686,7 +770,7 @@
       <section class="matrix-section section-shell" id="matrix">
         <div class="section-heading">
           <div>
-            <div class="section-index">07 / CROSS-GUIDELINE MATRIX</div>
+            <div class="section-index">08 / CROSS-GUIDELINE MATRIX</div>
             <h2>指南间差异矩阵</h2>
             <p>围绕同一临床问题，横向查看中国、ASCO、ESMO 与 NCCN 的共识、差异和证据边界。</p>
           </div>
@@ -704,7 +788,7 @@
       <section class="radar-section section-shell" id="radar">
         <div class="section-heading">
           <div>
-            <div class="section-index">08 / UPDATE RADAR</div>
+            <div class="section-index">09 / UPDATE RADAR</div>
             <h2>PubMed 更新雷达</h2>
             <p>联网检索近期指南类文献，提供线索；是否适用于具体患者仍需阅读原文。</p>
           </div>
@@ -784,7 +868,7 @@
         <div class="section-shell">
           <div class="section-heading">
             <div>
-              <div class="section-index">09 / PRIMARY SOURCES</div>
+              <div class="section-index">10 / PRIMARY SOURCES</div>
               <h2>直达原始来源</h2>
               <p>建议收藏这些官方入口，版本与登录要求以来源网站为准。</p>
             </div>
@@ -854,6 +938,7 @@
           <a href="#fulltext">全文检索</a>
           <a href="#clinical">临床快查</a>
           <a href="#surgery">手术专题</a>
+          <a href="#popular">科普专栏</a>
           <a href="#mdt">MDT 一页纸</a>
           <a href="#compare">版本对照</a>
           <a href="#radar">更新雷达</a>
@@ -862,7 +947,7 @@
       </div>
       <div class="footer-bottom section-shell">
         <p>
-          仅供医疗专业人员查阅指南入口。内容不构成诊疗建议，不能替代原始指南、机构流程与临床判断；专题中的研究结果不构成常规推荐。
+          仅供医疗专业人员查阅指南入口。内容不构成诊疗建议，不能替代原始指南、机构流程与临床判断；专题中的研究结果不构成常规推荐；科普内容不替代个体诊疗。
         </p>
         <span>目录核验于 <b id="footerReviewDate">2026.11.30</b></span>
       </div>

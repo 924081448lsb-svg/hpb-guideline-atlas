@@ -8,6 +8,6 @@
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "index:fulltext": "node scripts/build-fulltext-index.mjs",
-    "check": "node --check app.js && node --check data/guidelines.js && node --check data/surgery.js && node --check data/update-candidates.js && node --check scripts/check-guideline-updates.mjs && node --check scripts/merge-update-candidates.js && node --check scripts/validate-data.mjs && node scripts/validate-data.mjs && node --test scripts/merge-update-candidates.test.mjs"
+    "check": "node --check app.js && node --check data/guidelines.js && node --check data/surgery.js && node --check data/popular.js && node --check data/update-candidates.js && node --check scripts/check-guideline-updates.mjs && node --check scripts/merge-update-candidates.js && node --check scripts/validate-data.mjs && node scripts/validate-data.mjs && node --test scripts/merge-update-candidates.test.mjs"
   }
 }

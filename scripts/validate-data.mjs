@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { GUIDELINES, ORGANS, REGIONS, TYPES } from "../data/guidelines.js";
 import { SURGERY_TOPICS } from "../data/surgery.js";
 import { UPDATE_CANDIDATES } from "../data/update-candidates.js";
+import { POPULAR_VIDEO } from "../data/popular.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CANDIDATE_STATUSES = new Set(["pending", "reviewing", "included", "deferred"]);
@@ -36,6 +37,7 @@ assertUnique(SURGERY_TOPICS, (item) => item.id, "手术专题 ID");
 assertUnique(UPDATE_CANDIDATES, (item) => item.pmid, "候选 PMID");
 
 const guidelineIds = new Set(GUIDELINES.map((item) => item.id));
+const guidelinesById = new Map(GUIDELINES.map((item) => [item.id, item]));
 const candidateIds = new Set(UPDATE_CANDIDATES.map((item) => item.id));
 
 GUIDELINES.forEach((guideline, index) => {
@@ -108,6 +110,37 @@ SURGERY_TOPICS.forEach((topic, index) => {
   }
 });
 
+if (!isNonEmptyString(POPULAR_VIDEO.id)) fail("科普视频缺少 id");
+if (!isNonEmptyString(POPULAR_VIDEO.title)) fail("科普视频缺少 title");
+if (!POPULAR_VIDEO.videoPath?.startsWith("./assets/videos/")) {
+  fail(`科普视频不在 assets/videos/ 下：${POPULAR_VIDEO.videoPath || "空"}`);
+}
+if (!POPULAR_VIDEO.posterPath?.startsWith("./assets/images/")) {
+  fail(`科普封面不在 assets/images/ 下：${POPULAR_VIDEO.posterPath || "空"}`);
+}
+if (!Array.isArray(POPULAR_VIDEO.evidence) || POPULAR_VIDEO.evidence.length === 0) {
+  fail("科普视频缺少关联研究");
+} else {
+  assertUnique(POPULAR_VIDEO.evidence, (item) => item.id, "科普关联研究 ID");
+  POPULAR_VIDEO.evidence.forEach((item, index) => {
+    const label = `科普关联研究第 ${index + 1} 条（${item.id || "无 ID"}）`;
+    ["id", "code", "title", "result", "note"].forEach((field) => {
+      if (!isNonEmptyString(item[field])) fail(`${label} 缺少 ${field}`);
+    });
+    const linked = guidelinesById.get(item.id);
+    if (!linked) {
+      fail(`${label} 引用了不存在的站内研究：${item.id}`);
+      return;
+    }
+    if (linked.type !== "research") {
+      fail(`${label} 关联记录不是 research 类型：${item.id}`);
+    }
+    if (linked.organ !== "liver") {
+      fail(`${label} 关联记录不是肝癌研究：${item.id}`);
+    }
+  });
+}
+
 UPDATE_CANDIDATES.forEach((candidate, index) => {
   const label = `候选第 ${index + 1} 条（${candidate.id || "无 ID"}）`;
   ["id", "pmid", "organ", "title", "status"].forEach((field) => {
@@ -129,6 +162,20 @@ UPDATE_CANDIDATES.forEach((candidate, index) => {
   if (candidate.id && candidateIds.has(candidate.id)) return;
   fail(`${label} 未进入候选索引`);
 });
+
+const popularMediaPaths = [
+  POPULAR_VIDEO.videoPath,
+  POPULAR_VIDEO.posterPath
+].filter(Boolean);
+
+for (const relativePath of popularMediaPaths) {
+  const absolutePath = path.resolve(ROOT, relativePath);
+  try {
+    await access(absolutePath);
+  } catch {
+    fail(`科普媒体文件不存在：${relativePath}`);
+  }
+}
 
 const localPdfPaths = [
   ...new Set(GUIDELINES.map((guideline) => guideline.localPdf).filter(Boolean))
@@ -165,6 +212,6 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(
-    `数据校验通过：${GUIDELINES.length} 条指南/研究，${SURGERY_TOPICS.length} 个手术专题，${UPDATE_CANDIDATES.length} 条更新候选，${localPdfPaths.length} 份本地 PDF。`
+    `数据校验通过：${GUIDELINES.length} 条指南/研究，${SURGERY_TOPICS.length} 个手术专题，${UPDATE_CANDIDATES.length} 条更新候选，${POPULAR_VIDEO.evidence.length} 条科普关联研究，${localPdfPaths.length} 份本地 PDF。`
   );
 }

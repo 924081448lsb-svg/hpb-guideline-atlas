@@ -9,6 +9,7 @@ import {
 } from "./data/guidelines.js";
 import { CHANGE_TYPES, COMPARISONS } from "./data/comparisons.js";
 import { MATRIX_QUESTIONS } from "./data/matrix.js";
+import { POPULAR_VIDEO } from "./data/popular.js";
 import { STAGING_GROUPS } from "./data/staging.js";
 import { SURGERY_TOPICS } from "./data/surgery.js";
 import { UPDATE_CANDIDATES } from "./data/update-candidates.js";
@@ -366,6 +367,8 @@ const elements = {
   matrixTabs: document.querySelector("#matrixTabs"),
   matrixContent: document.querySelector("#matrixContent"),
   surgeryGrid: document.querySelector("#surgeryGrid"),
+  popularVideo: document.querySelector("#popularVideo"),
+  popularEvidenceGrid: document.querySelector("#popularEvidenceGrid"),
   mdtForm: document.querySelector("#mdtForm"),
   mdtPreview: document.querySelector("#mdtPreview"),
   drawer: document.querySelector("#detailDrawer"),
@@ -901,6 +904,54 @@ const renderSurgery = () => {
       </article>
     `;
   }).join("");
+};
+
+const populatePopularEvidence = () => {
+  if (!elements.popularEvidenceGrid) return;
+  elements.popularEvidenceGrid.innerHTML = POPULAR_VIDEO.evidence.map((item) => {
+    const guideline = GUIDELINES.find((entry) => entry.id === item.id);
+    if (!guideline) return "";
+    return `
+      <button class="popular-evidence-card" type="button" data-popular-detail="${escapeHtml(item.id)}">
+        <span class="popular-evidence-code">${escapeHtml(item.code)}</span>
+        <strong>${escapeHtml(item.title)}</strong>
+        <span class="popular-evidence-result">${escapeHtml(item.result)}</span>
+        <p>${escapeHtml(item.note)}</p>
+        <span class="popular-evidence-link">查看站内研究记录 <i>→</i></span>
+      </button>
+    `;
+  }).join("");
+};
+
+const POPULAR_PUBLISH_COPY = `肝癌切掉就够了吗？三项研究讲清术后加药
+
+先说人话：肝癌手术像拔草，拔掉看得见的肿瘤，不等于土里没有草籽。
+
+所以问题不是“药越多越好”，而是三件事：能不能减少复发？能不能让人活得更久？代价是什么？
+
+RFS，说白了是“治疗后到复发或被查出来”的时间；OS，是“人到底能活多久”；EFS，是“到复发、死亡等预定事件”的时间。
+
+IMbrave050：早期看到一点希望，随访久了没保持，不能算最终 RFS 获益。
+KEYNOTE-937：术后只加一种免疫药，结果阴性，术后单药免疫不推荐。
+CARES-009：术前用药、手术、术后继续用药，EFS 更好；但 EFS 不是 OS，OS 还没成熟，不能直接说活得更久。严重不良反应、单一人群和短随访这些边界也要看清。
+
+一句话：能切先切、术后主动监测仍是基本盘；新方案有前景，但还不是全球标准。医学科普，不替代个体诊疗。`;
+
+const setupPopularVideo = () => {
+  const video = elements.popularVideo;
+  if (!video) return;
+  const meta = document.querySelector(".popular-video-meta span:first-child");
+  const durationText = (seconds) => {
+    if (!Number.isFinite(seconds)) return "05:00";
+    const total = Math.round(seconds);
+    return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  };
+  video.addEventListener("loadedmetadata", () => {
+    if (meta) meta.textContent = `1080 × 1920 · ${durationText(video.duration)}`;
+  }, { once: true });
+  video.addEventListener("error", () => {
+    if (meta) meta.textContent = "视频加载失败，请使用下载入口";
+  }, { once: true });
 };
 
 const renderSources = () => {
@@ -2073,6 +2124,15 @@ const bindEvents = () => {
     if (button) openDrawer(button.dataset.surgeryDetail);
   });
 
+  elements.popularEvidenceGrid?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-popular-detail]");
+    if (button) openDrawer(button.dataset.popularDetail);
+  });
+
+  document.querySelector("[data-copy-video-script]")?.addEventListener("click", () => {
+    copyText(POPULAR_PUBLISH_COPY, "科普发布文案已复制");
+  });
+
   elements.verifyButton.addEventListener("click", () => verifyPubMedRecords());
   elements.heroVerifyButton.addEventListener("click", () =>
     verifyPubMedRecords()
@@ -2100,6 +2160,8 @@ const initialize = () => {
   renderLibrary();
   renderSources();
   renderSurgery();
+  populatePopularEvidence();
+  setupPopularVideo();
   renderStaging();
   renderComparison();
   renderMatrix();
