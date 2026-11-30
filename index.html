@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
       name="description"
       content="肝胆胰疾病证据导航：集中查看肝癌、胆道肿瘤、胰腺癌及胆管损伤的中国与国际指南、专家共识和临床研究，并提供全文检索与 PubMed 更新雷达。"
     />
-    <meta name="theme-color" content="#f4efe5" />
+    <meta name="theme-color" content="#071019" />
     <meta property="og:title" content="肝胆胰疾病｜把最新证据，放在诊桌旁" />
     <meta
       property="og:description"
@@ -75,8 +75,6 @@
         <a class="active" href="#library">指南库</a>
         <a href="#fulltext">全文检索</a>
         <a href="#clinical">临床快查</a>
-        <a href="#surgery">手术专题</a>
-        <a href="#popular">科普专栏</a>
         <a href="#mdt">MDT</a>
         <a href="#compare">版本对照</a>
         <a href="#radar">更新雷达</a>
@@ -204,12 +202,12 @@
             >
               <defs>
                 <linearGradient id="liverGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#bf7350" />
-                  <stop offset="1" stop-color="#8e4634" />
+                  <stop offset="0" stop-color="#1b7180" />
+                  <stop offset="1" stop-color="#0c3d4a" />
                 </linearGradient>
                 <linearGradient id="pancreasGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#d9b55c" />
-                  <stop offset="1" stop-color="#b98734" />
+                  <stop offset="0" stop-color="#7ee7f3" />
+                  <stop offset="1" stop-color="#2f9fb2" />
                 </linearGradient>
                 <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
                   <feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".12" />
@@ -254,49 +252,44 @@
             <span>PDAC</span>
           </div>
         </aside>
+
+        <nav class="hero-index-grid" aria-label="核心栏目">
+          <a href="#library"><span>01</span><strong>指南库</strong><small>定位权威版本</small></a>
+          <a href="#fulltext"><span>02</span><strong>全文检索</strong><small>直达原文页码</small></a>
+          <a href="#clinical"><span>03</span><strong>临床快查</strong><small>高频问题入口</small></a>
+          <a href="#mdt"><span>04</span><strong>MDT</strong><small>多学科工作台</small></a>
+          <a href="#compare"><span>05</span><strong>版本对照</strong><small>追踪版本差异</small></a>
+          <a href="#radar"><span>06</span><strong>更新雷达</strong><small>观察最新变化</small></a>
+          <a href="#sources"><span>07</span><strong>来源导航</strong><small>回到官方原文</small></a>
+        </nav>
       </section>
 
-      <section class="trust-strip" aria-label="资料库状态">
-        <div class="trust-item">
-          <span class="pulse-dot"></span>
-          <div>
-            <small>最近人工核验</small>
-            <strong id="reviewDate">2026.11.30</strong>
+      <section class="trust-strip" aria-label="资料库状态与扩展栏目">
+        <nav class="secondary-entry-grid" aria-label="扩展栏目">
+          <a href="#surgery"><span>01</span><strong>手术专题</strong><small>术式与研究设计</small></a>
+          <a href="#popular"><span>02</span><strong>科普专栏</strong><small>面向患者与家属</small></a>
+          <a href="#matrix"><span>03</span><strong>矩阵</strong><small>证据关系总览</small></a>
+        </nav>
+        <div class="trust-state">
+          <div class="trust-item">
+            <span class="pulse-dot"></span>
+            <div>
+              <small>最近人工核验</small>
+              <strong id="reviewDate">2026.11.30</strong>
+            </div>
           </div>
+          <button class="trust-action" type="button" id="verifyButton">
+            <span class="verify-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" />
+              </svg>
+            </span>
+            <span>
+              <small id="verifyLabel">同步最新元数据</small>
+              <strong id="verifyStatus">检查中…</strong>
+            </span>
+          </button>
         </div>
-        <div class="trust-divider"></div>
-        <div class="trust-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3 4.5 6v5.5c0 4.5 3 7.8 7.5 9.5 4.5-1.7 7.5-5 7.5-9.5V6L12 3Z" />
-            <path d="m8.7 12 2 2 4.5-4.5" />
-          </svg>
-          <div>
-            <small>入口原则</small>
-            <strong>官方链接 · 不替代原文</strong>
-          </div>
-        </div>
-        <div class="trust-divider"></div>
-        <div class="trust-item">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 4h14v16H5z" />
-            <path d="M8 8h8M8 12h8M8 16h5" />
-          </svg>
-          <div>
-            <small>版本策略</small>
-            <strong>出版日期 + 官方实时入口</strong>
-          </div>
-        </div>
-        <button class="trust-action" type="button" id="verifyButton">
-          <span class="verify-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" />
-            </svg>
-          </span>
-          <span>
-            <small id="verifyLabel">同步最新元数据</small>
-            <strong id="verifyStatus">检查中…</strong>
-          </span>
-        </button>
       </section>
 
       <section class="fulltext-section section-shell" id="fulltext">
