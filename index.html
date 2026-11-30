@@ -217,7 +217,7 @@
           <span class="pulse-dot"></span>
           <div>
             <small>最近人工核验</small>
-            <strong id="reviewDate">2026.11.11</strong>
+            <strong id="reviewDate">2026.11.30</strong>
           </div>
         </div>
         <div class="trust-divider"></div>
@@ -701,6 +701,22 @@
           <span id="radarTime"></span>
         </div>
 
+        <div class="candidate-queue" id="candidateQueueSection">
+          <div class="candidate-queue-head">
+            <div>
+              <span>VERIFICATION QUEUE</span>
+              <h3>更新核验队列</h3>
+              <p>自动发现只进入待核验；状态由人工维护，不会因再次扫描而被覆盖。</p>
+            </div>
+            <div class="candidate-queue-total">
+              <strong id="candidateSummary">0</strong>
+              <span>条候选记录</span>
+            </div>
+          </div>
+          <div class="candidate-filters" id="candidateFilters" aria-label="按核验状态筛选"></div>
+          <div class="candidate-list" id="candidateQueue" aria-live="polite"></div>
+        </div>
+
         <div class="radar-columns">
           <article class="radar-column" data-radar-organ="liver">
             <div class="radar-column-head">
@@ -738,7 +754,7 @@
           <span>数据说明</span>
           <p>
             雷达通过 PubMed E-utilities 检索肝胆胰肿瘤与胆管损伤相关指南、共识记录。
-            结果用于发现更新线索，并不代表已经完成临床适用性评价。
+            上方队列记录人工核验进度；两条路径都只用于发现更新线索，并不代表已经完成临床适用性评价。
           </p>
         </div>
       </section>
@@ -826,7 +842,7 @@
         <p>
           仅供医疗专业人员查阅指南入口。内容不构成诊疗建议，不能替代原始指南、机构流程与临床判断。
         </p>
-        <span>目录核验于 <b id="footerReviewDate">2026.11.11</b></span>
+        <span>目录核验于 <b id="footerReviewDate">2026.11.30</b></span>
       </div>
     </footer>
 

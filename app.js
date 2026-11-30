@@ -10,6 +10,7 @@ import {
 import { CHANGE_TYPES, COMPARISONS } from "./data/comparisons.js";
 import { MATRIX_QUESTIONS } from "./data/matrix.js";
 import { STAGING_GROUPS } from "./data/staging.js";
+import { UPDATE_CANDIDATES } from "./data/update-candidates.js";
 
 const SHORT_TITLES = {
   liver: "HCC",
@@ -30,6 +31,13 @@ const ACCESS_META = {
     label: "需账号",
     detail: "官方全文可能需要机构或个人账号"
   }
+};
+
+const CANDIDATE_STATUS_META = {
+  pending: { label: "待核验", short: "TO REVIEW" },
+  reviewing: { label: "核验中", short: "IN REVIEW" },
+  included: { label: "已收录", short: "INCLUDED" },
+  deferred: { label: "暂不纳入", short: "DEFERRED" }
 };
 
 const getAccess = (guideline) => guideline.access || "account";
@@ -321,6 +329,7 @@ const state = {
   fulltextOrgan: "all",
   fulltextQuery: "",
   matrixId: MATRIX_QUESTIONS[0].id,
+  candidateStatus: "all",
   saved: new Set(JSON.parse(localStorage.getItem("hpb-saved") || "[]")),
   verifiedPmids: new Set()
 };
@@ -367,7 +376,10 @@ const elements = {
   verifyLabel: document.querySelector("#verifyLabel"),
   radarStatus: document.querySelector("#radarStatus"),
   radarTime: document.querySelector("#radarTime"),
-  refreshRadar: document.querySelector("#refreshRadar")
+  refreshRadar: document.querySelector("#refreshRadar"),
+  candidateFilters: document.querySelector("#candidateFilters"),
+  candidateQueue: document.querySelector("#candidateQueue"),
+  candidateSummary: document.querySelector("#candidateSummary")
 };
 
 const escapeHtml = (value = "") =>
@@ -1464,6 +1476,97 @@ const parseYearMonth = (dateString) => {
   };
 };
 
+const CANDIDATE_ORDER = ["pending", "reviewing", "deferred", "included"];
+
+const getVisibleCandidates = () => {
+  const byStatus = [...UPDATE_CANDIDATES].sort((a, b) => {
+    const statusOrder =
+      CANDIDATE_ORDER.indexOf(a.status) - CANDIDATE_ORDER.indexOf(b.status);
+    if (statusOrder !== 0) return statusOrder;
+    return new Date(b.firstSeen) - new Date(a.firstSeen);
+  });
+  return state.candidateStatus === "all"
+    ? byStatus
+    : byStatus.filter((candidate) => candidate.status === state.candidateStatus);
+};
+
+const renderCandidateQueue = () => {
+  if (!elements.candidateQueue || !elements.candidateFilters) return;
+  const countByStatus = CANDIDATE_ORDER.reduce((counts, status) => {
+    counts[status] = UPDATE_CANDIDATES.filter(
+      (candidate) => candidate.status === status
+    ).length;
+    return counts;
+  }, {});
+
+  elements.candidateSummary.textContent = UPDATE_CANDIDATES.length;
+  elements.candidateFilters.innerHTML = [
+    { status: "all", label: "全部", count: UPDATE_CANDIDATES.length },
+    ...CANDIDATE_ORDER.map((status) => ({
+      status,
+      label: CANDIDATE_STATUS_META[status].label,
+      count: countByStatus[status]
+    }))
+  ]
+    .map(
+      (item) => `
+        <button
+          class="candidate-filter${item.status === state.candidateStatus ? " active" : ""}"
+          type="button"
+          data-candidate-status="${item.status}"
+          aria-pressed="${item.status === state.candidateStatus}"
+        >
+          ${escapeHtml(item.label)}
+          <span>${item.count}</span>
+        </button>
+      `
+    )
+    .join("");
+
+  const visible = getVisibleCandidates();
+  if (!visible.length) {
+    elements.candidateQueue.innerHTML = `<p class="candidate-empty">该状态下暂无候选记录。</p>`;
+    return;
+  }
+
+  elements.candidateQueue.innerHTML = visible
+    .map((candidate) => {
+      const organ = ORGANS[candidate.organ];
+      const status = CANDIDATE_STATUS_META[candidate.status];
+      const guideline = candidate.guidelineId
+        ? GUIDELINES.find((item) => item.id === candidate.guidelineId)
+        : null;
+      return `
+        <article class="candidate-item status-${escapeHtml(candidate.status)}">
+          <div class="candidate-status">
+            <span>${escapeHtml(status.short)}</span>
+            <strong>${escapeHtml(status.label)}</strong>
+          </div>
+          <div class="candidate-copy">
+            <div class="candidate-meta">
+              <span class="candidate-organ"><i class="${escapeHtml(organ?.accent || "rust")}"></i>${escapeHtml(organ?.label || candidate.organ)}</span>
+              ${candidate.priority === "high" ? "<span class=\"candidate-priority\">优先核验</span>" : ""}
+              <span>首次发现 ${escapeHtml(candidate.firstSeen)}</span>
+              <span>最近核对 ${escapeHtml(candidate.lastChecked)}</span>
+            </div>
+            <h4>${escapeHtml(candidate.title)}</h4>
+            <p class="candidate-source">${escapeHtml(candidate.journal || "PubMed")} · ${escapeHtml(candidate.pubdate || "日期待核")} · PMID ${escapeHtml(candidate.pmid)}</p>
+            ${candidate.note ? `<p class="candidate-note">${escapeHtml(candidate.note)}</p>` : ""}
+            <div class="candidate-actions">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(candidate.pmid)}/" target="_blank" rel="noopener noreferrer">查看 PubMed <span>↗</span></a>
+              ${
+                guideline
+                  ? `<button type="button" data-candidate-detail="${escapeHtml(guideline.id)}">打开已收录指南 <span>→</span></button>`
+                  : ""
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+};
+
 const renderRadarColumn = (organ, items) => {
   const container = document.querySelector(
     `[data-radar-organ="${organ}"] .radar-list`
@@ -1907,6 +2010,16 @@ const bindEvents = () => {
   elements.refreshRadar.addEventListener("click", () =>
     loadRadar({ force: true })
   );
+  elements.candidateFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-candidate-status]");
+    if (!button) return;
+    state.candidateStatus = button.dataset.candidateStatus;
+    renderCandidateQueue();
+  });
+  elements.candidateQueue.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-candidate-detail]");
+    if (button) openDrawer(button.dataset.candidateDetail);
+  });
 };
 
 const initialize = () => {
@@ -1919,6 +2032,7 @@ const initialize = () => {
   renderStaging();
   renderComparison();
   renderMatrix();
+  renderCandidateQueue();
   renderEmptyMdt();
   syncControls();
   bindEvents();

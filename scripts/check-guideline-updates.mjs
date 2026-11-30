@@ -1,5 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { GUIDELINES } from "../data/guidelines.js";
+import { mergeUpdateCandidates } from "./merge-update-candidates.js";
 
 const LOOKBACK_DAYS = Number(process.env.GUIDELINE_LOOKBACK_DAYS || 120);
 const EUtilsBase = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
@@ -12,29 +13,44 @@ const EUtilsIdentity = {
 const updateQueries = [
   {
     organ: "肝癌",
+    organKey: "liver",
     term: '("hepatocellular carcinoma"[Title] OR "liver cancer"[Title]) AND guideline[Publication Type]'
   },
   {
-    organ: "胆道肿瘤",
+    organ: "胆道肿瘤 / 胆管损伤",
+    organKey: "biliary",
     term:
-      '("biliary tract cancer"[Title] OR cholangiocarcinoma[Title] OR "gallbladder cancer"[Title]) AND guideline[Publication Type]'
+      '(("biliary tract cancer"[Title] OR cholangiocarcinoma[Title] OR "gallbladder cancer"[Title]) OR ("bile duct injury"[Title/Abstract] OR "biliary injury"[Title/Abstract])) AND (guideline[Publication Type] OR consensus[Title] OR recommendation*[Title])'
   },
   {
     organ: "胰腺癌",
+    organKey: "pancreas",
     term:
       '("pancreatic cancer"[Title] OR "pancreatic adenocarcinoma"[Title]) AND guideline[Publication Type]'
-  },
-  {
-    organ: "胆道损伤",
-    term:
-      '("bile duct injury"[Title/Abstract] OR "bile duct injuries"[Title/Abstract] OR "biliary injury"[Title/Abstract]) AND (guideline[Publication Type] OR consensus[Title] OR recommendation*[Title])'
   }
 ];
 
 const formatDate = (date) =>
   `${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}`;
 
-const maxDate = new Date();
+const shanghaiDateParts = Object.fromEntries(
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  })
+    .formatToParts(new Date())
+    .filter((part) => part.type !== "literal")
+    .map((part) => [part.type, Number(part.value)])
+);
+const maxDate = new Date(
+  Date.UTC(
+    shanghaiDateParts.year,
+    shanghaiDateParts.month - 1,
+    shanghaiDateParts.day
+  )
+);
 const minDate = new Date(
   Date.UTC(
     maxDate.getUTCFullYear(),
@@ -42,6 +58,7 @@ const minDate = new Date(
     maxDate.getUTCDate() - LOOKBACK_DAYS
   )
 );
+const today = formatDate(maxDate).replaceAll("/", "-");
 
 const knownPmids = new Set(
   GUIDELINES.map((guideline) => guideline.pmid).filter(Boolean)
@@ -69,6 +86,15 @@ const fetchJson = async (url, attempts = 5) => {
   }
   throw lastError;
 };
+
+const decodeSummaryTitle = (value = "") =>
+  String(value)
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&")
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&quot;", '"')
+    .trim();
 
 const candidates = [];
 const checkedSources = [];
@@ -106,9 +132,11 @@ for (const source of updateQueries) {
     const item = summary.result?.[pmid];
     if (!item || item.error) continue;
     candidates.push({
-      organ: source.organ,
+      id: `pubmed-${pmid}`,
       pmid,
-      title: item.title || "",
+      organ: source.organKey,
+      organLabel: source.organ,
+      title: decodeSummaryTitle(item.title),
       journal: item.source || "",
       pubdate: item.pubdate || "",
       url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
@@ -118,20 +146,50 @@ for (const source of updateQueries) {
   await new Promise((resolve) => setTimeout(resolve, 350));
 }
 
-const today = formatDate(maxDate).replaceAll("/", "-");
+const candidateFile = new URL("../data/update-candidates.js", import.meta.url);
+const currentModule = await import(`${candidateFile.href}?v=${Date.now()}`);
+const existingCandidates = structuredClone(currentModule.UPDATE_CANDIDATES || []);
+const { queue: mergedCandidates, added: newlyQueued } = mergeUpdateCandidates({
+  existingCandidates,
+  foundCandidates: candidates,
+  today
+});
+
+const serializedCandidates = `// PMID-level update queue. Status changes are editorial decisions and are kept by the scanner.
+export const UPDATE_CANDIDATES = ${JSON.stringify(mergedCandidates, null, 2)};
+`;
+const candidateChanged =
+  serializedCandidates !== (await readFile(candidateFile, "utf8"));
+
+if (candidateChanged) {
+  await writeFile(candidateFile, serializedCandidates, "utf8");
+}
+
+const countByStatus = (status) =>
+  mergedCandidates.filter((item) => item.status === status).length;
+
+const organLabels = { liver: "肝癌", biliary: "胆道疾病", pancreas: "胰腺癌" };
 const report = [
   `# 肝胆胰指南更新候选 · ${today}`,
   "",
   `检索窗口：最近 ${LOOKBACK_DAYS} 天。`,
   "",
-  "## 新指南类文献",
+  "## 本次新增到待核验队列",
   "",
-  ...(candidates.length
-    ? candidates.map(
+  ...(newlyQueued.length
+    ? newlyQueued.map(
         (item, index) =>
-          `${index + 1}. **${item.organ}** · ${item.title}  \n   ${item.journal} · ${item.pubdate} · [PMID ${item.pmid}](${item.url})`
+          `${index + 1}. **${organLabels[item.organ] || item.organ}** · ${item.title}  \n   ${item.journal} · ${item.pubdate} · [PMID ${item.pmid}](https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/)`
       )
-    : ["本次未发现未收录的指南类文献。"]),
+    : ["本次未发现尚未进入队列的指南类文献。"]),
+  "",
+  "## 队列状态",
+  "",
+  `- 待核验：${countByStatus("pending")} 条`,
+  `- 核验中：${countByStatus("reviewing")} 条`,
+  `- 已收录：${countByStatus("included")} 条`,
+  `- 暂不纳入：${countByStatus("deferred")} 条`,
+  `- 队列合计：${mergedCandidates.length} 条`,
   "",
   "## 本次检索范围",
   "",
@@ -139,7 +197,7 @@ const report = [
     (source) => `- ${source.organ}：${source.count} 条近期记录`
   ),
   "",
-  "> 自动结果只用于发现更新线索。新增、改名、推荐变更和 PDF 全文必须人工核对官方页面后再纳入资料库。"
+  "> 自动结果只用于发现更新线索。待核验候选已写入 `data/update-candidates.js`；新增、改名、推荐变更和 PDF 全文必须人工核对官方页面后再纳入资料库。"
 ].join("\n");
 
 await mkdir("reports", { recursive: true });
@@ -151,12 +209,12 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 }
 
 if (
-  candidates.length &&
+  newlyQueued.length &&
   process.env.GITHUB_ACTIONS === "true" &&
   process.env.GITHUB_TOKEN &&
   process.env.GITHUB_REPOSITORY
 ) {
-  const title = `[指南更新候选] ${today} · ${candidates.length} 条`;
+  const title = `[指南更新候选] ${today} · ${newlyQueued.length} 条`;
   const response = await fetch(
     `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/issues`,
     {
@@ -178,4 +236,3 @@ if (
     throw new Error(`Unable to create GitHub issue: ${response.status}`);
   }
 }
-

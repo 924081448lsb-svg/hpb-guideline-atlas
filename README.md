@@ -27,7 +27,10 @@ npm run dev
 - 有 `pmid` 的记录会在页面打开时通过 PubMed E-utilities 核对一次当前元数据。
 - 详情抽屉中的“全文获取助手”会并行查询 OpenAlex 与 Europe PMC，展示合法开放获取版本，并提供 DOI、PubMed、Europe PMC 与单位图书馆路径。
 - “PubMed 更新雷达”使用题名关键词和 `guideline` 文献类型进行联网检索，仅用于发现更新线索。
-- 每周工作流同时扫描胆道肿瘤、胆管损伤、肝癌和胰腺癌的新指南与共识线索。
+- 更新发现与人工核验分离：`data/update-candidates.js` 保存 `pending`、`reviewing`、`included`、`deferred` 四类状态，扫描按 PMID 合并，不覆盖人工状态与备注。
+- `scripts/check-guideline-updates.mjs` 扫描肝癌、胆道肿瘤、胆管损伤和胰腺癌的新指南与共识，并把首次发现写入候选队列；每日运行同一脚本即可维护 `lastChecked`。
+- 把候选纳入资料库时，先在 `data/guidelines.js` 增加完整记录，再把候选项改为 `included` 并填写对应的 `guidelineId`。暂不纳入时使用 `deferred`，并在 `note` 记录原因。
+- 运行 `npm run check` 会同时执行 JavaScript 语法检查、数据完整性校验和候选合并单元测试。
 
 ## 重要说明
 
