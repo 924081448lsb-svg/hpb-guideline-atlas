@@ -1,5 +1,5 @@
 export const SITE_META = {
-  lastReviewed: "2026-11-30",
+  lastReviewed: "2026-12-01",
   reviewNote:
     "目录与官方入口已人工核验。实时版本、适用人群和推荐内容请始终以原始指南页面为准。"
 };

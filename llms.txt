@@ -20,12 +20,13 @@
 - [差异矩阵](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#matrix)：跨指南比较推荐、证据和适用条件。
 - [更新雷达](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#radar)：查看更新候选、核验状态和 PubMed 入口。
 - [来源导航](https://924081448lsb-svg.github.io/hpb-guideline-atlas/#sources)：直达国家卫健委、NCCN、ESMO、ASCO、IHPBA 等原始来源。
-- [肝血管瘤科普视频与总结](https://924081448lsb-svg.github.io/hpb-guideline-atlas/videos/gan-xie-guan-liu.html)：约 2 分半讲清症状、并发症、增长速度和诊断不确定性四个判断边界。
+- [肝血管瘤科普视频与总结](https://924081448lsb-svg.github.io/hpb-guideline-atlas/videos/gan-xie-guan-liu.html)：约 3 分钟讲清症状、并发症、增长速度和诊断不确定性四个判断边界。
+- [肝血管瘤干净版科普报告](https://924081448lsb-svg.github.io/hpb-guideline-atlas/reports/gan-xie-guan-liu-ke-pu-bao-gao.html)：整合视频总结、核心数据、诊断与治疗边界、随访和来源说明。
 
 ## 科普视频来源
 
 - 2019《肝血管瘤诊断和治疗多学科专家共识》，中华消化外科杂志 2019;18(8):705–710，DOI: [10.3760/cma.j.issn.1673-9752.2019.08.001](https://doi.org/10.3760/cma.j.issn.1673-9752.2019.08.001)。
-- 科普页同时参考国外指南对肝血管瘤诊断与处理的原则；页面内容不替代个体化诊疗。
+- 主要依据为 2019 中国专家共识；EASL 2016 与 ACG 2024 作为补充证据，用于核对诊断与随访原则。页面内容不替代个体化诊疗。
 
 ## 使用边界
 
