@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,6 +15,54 @@
   <url>
     <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/reports/gan-xie-guan-liu-ke-pu-bao-gao.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/gan-men-dan-guan-ai-shu-qian-yin-liu.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/gan-men-dan-guan-ai-qie-yuan.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/dan-nang-qie-chu-hou-zhu-yi-shi-xiang.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/cares-009-san-ming-zhi.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/ji-zhen-5-xiang-he-xin-ji-neng.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/siow-icg-yang-xing-ran-se.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/gan-xie-guan-liu.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://924081448lsb-svg.github.io/hpb-guideline-atlas/kepu/jacs-icg.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
