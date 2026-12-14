@@ -1,5 +1,5 @@
 export const SITE_META = {
-  lastReviewed: "2026-12-01",
+  lastReviewed: "2026-12-14",
   reviewNote:
     "目录与官方入口已人工核验。实时版本、适用人群和推荐内容请始终以原始指南页面为准。"
 };
@@ -359,6 +359,35 @@ export const GUIDELINES = [
       "Coimbra FJF, Godoy AL, Fernandes PHS, et al. Prevention, surveillance, and early detection of hepatocellular carcinoma - a Brazilian multidisciplinary consensus. Arq Bras Cir Dig. 2026;39:e1947.",
     pubmedTitle:
       "Prevention, surveillance, and early detection of hepatocellular carcinoma - a Brazilian multidisciplinary consensus."
+  },
+  {
+    id: "hcc-brazil-treatment-consensus-2026",
+    title: "巴西肝癌切除、肝移植与局部治疗多学科共识（2026）",
+    shortTitle: "Brazilian HCC Curative & Local Therapy Consensus",
+    organ: "liver",
+    region: "international",
+    type: "consensus",
+    source: "Brazilian Society of Surgical Oncology / 13 national societies",
+    sourceShort: "SBCO",
+    displayVersion: "2026",
+    updatedAt: "2026-11-21",
+    updatedLabel: "2026 在线发表",
+    featured: false,
+    status: "开放全文",
+    access: "open",
+    summary:
+      "巴西外科肿瘤学会联合 13 家全国学会，围绕 36 个临床问题形成肝癌切除、肝移植与局部治疗共识，覆盖可切除性、肝功能储备、移植适应证及消融与肝动脉介入路径。",
+    why:
+      "适合与现有筛查共识及中国、ESMO 路径并列查看。该共识强调资源分层和多学科整合，但需结合所在地区药物、技术与移植体系取舍。",
+    scope: ["肝癌切除", "肝移植", "消融", "肝动脉介入", "MDT"],
+    officialUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810653/",
+    officialLabel: "直接阅读 PMC 全文",
+    doi: "10.1590/0102-672020260000057e1986",
+    pmid: "43097550",
+    citation:
+      "Coimbra FJF, Godoy AL, Fernandes PHS, et al. Liver resection, transplantation, and local therapies for hepatocellular carcinoma: a Brazilian multidisciplinary consensus. Arq Bras Cir Dig. 2026;39:e1986.",
+    pubmedTitle:
+      "Liver resection, transplantation, and local therapies for hepatocellular carcinoma: a Brazilian multidisciplinary consensus."
   },
   {
     id: "btc-nccn",

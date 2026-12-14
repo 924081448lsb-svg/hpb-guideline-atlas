@@ -8,10 +8,10 @@ export const UPDATE_CANDIDATES = [
     "journal": "Biosci Trends",
     "pubdate": "2026 Sep 19",
     "firstSeen": "2026-11-30",
-    "lastChecked": "2026-11-30",
-    "status": "pending",
+    "lastChecked": "2026-12-14",
+    "status": "deferred",
     "priority": "medium",
-    "note": "比较当前全球胆管癌指南与共识；待核对与站内中国、ESMO 及 PAnAsia 路径的差异。"
+    "note": "核验为全球指南比较综述，并非新的指南或共识；暂不作为独立条目纳入，保留用于跨指南核对线索。"
   },
   {
     "id": "pubmed-43097550",
@@ -21,10 +21,12 @@ export const UPDATE_CANDIDATES = [
     "journal": "Arq Bras Cir Dig",
     "pubdate": "2026",
     "firstSeen": "2026-11-30",
-    "lastChecked": "2026-11-30",
-    "status": "pending",
-    "priority": "medium",
-    "note": "聚焦肝癌切除、移植与局部治疗；待核对证据年份、适用人群和与站内巴西筛查共识的边界。"
+    "lastChecked": "2026-12-14",
+    "status": "included",
+    "priority": "high",
+    "guidelineId": "hcc-brazil-treatment-consensus-2026",
+    "reviewedAt": "2026-12-14",
+    "note": "已纳入肝癌切除、移植与局部治疗专题，作为巴西肝癌系列共识的第二部分。"
   },
   {
     "id": "hcc-nccn-insights-2026",
@@ -34,10 +36,10 @@ export const UPDATE_CANDIDATES = [
     "journal": "J Natl Compr Canc Netw",
     "pubdate": "2026 Oct",
     "firstSeen": "2026-11-16",
-    "lastChecked": "2026-11-30",
-    "status": "pending",
+    "lastChecked": "2026-12-14",
+    "status": "deferred",
     "priority": "high",
-    "note": "站内已有 NCCN 肝癌实时入口，待核对 v2.2026 的版本号、推荐变化和正式发布日期。"
+    "note": "为 NCCN 肝癌实时指南的 Insights 摘要；站内已保留官方实时入口，不重复建卡。"
   },
   {
     "id": "pdac-nccn-v4-2026",
@@ -47,10 +49,10 @@ export const UPDATE_CANDIDATES = [
     "journal": "J Natl Compr Canc Netw",
     "pubdate": "2026 Oct",
     "firstSeen": "2026-11-16",
-    "lastChecked": "2026-11-30",
-    "status": "pending",
+    "lastChecked": "2026-12-14",
+    "status": "deferred",
     "priority": "high",
-    "note": "站内已有 NCCN 胰腺癌实时入口，待核对 v4.2026 的版本号、治疗路径变化和正式发布日期。"
+    "note": "为 NCCN 胰腺癌实时指南的版本摘要；站内已保留官方实时入口，不重复建卡。"
   },
   {
     "id": "hcc-aga-older-adults-2026",
